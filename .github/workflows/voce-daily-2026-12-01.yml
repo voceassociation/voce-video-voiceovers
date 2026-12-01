@@ -30,7 +30,7 @@ jobs:
           scenes=[
           ("Clinical AI needs oversight","An artificial intelligence agent can organize information, but it can also make mistakes. In healthcare, a confident answer is not the same as a verified clinical finding."),
           ("Verify before acting","A safer workflow checks the source, protects patient information, and keeps a qualified clinician responsible for decisions. Record uncertainty and escalate unexpected results."),
-          ("Human judgment matters","Automation should support people, not replace accountability. Explore educational resources at voce dot life. [VOCE](/ˈvotʃe/). No one left unheard.")]
+          ("Human judgment matters","Automation should support people, not replace accountability. Explore educational resources at [VOCE](/ˈvotʃe/) dot life. [VOCE](/ˈvotʃe/). No one left unheard.")]
           font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
           bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
           for i,(title,script) in enumerate(scenes):
@@ -56,4 +56,10 @@ jobs:
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create daily-2026-12-01 VOCE_Clinical_AI_Oversight.mp4 --title "VOCE Clinical AI Oversight" --notes "Educational short; human oversight and source verification."
+        run: |
+          ffmpeg -v error -i VOCE_Clinical_AI_Oversight.mp4 -f null -
+          if gh release view daily-2026-12-01 >/dev/null 2>&1; then
+            gh release upload daily-2026-12-01 VOCE_Clinical_AI_Oversight.mp4 --clobber
+          else
+            gh release create daily-2026-12-01 VOCE_Clinical_AI_Oversight.mp4 --title 'VOCE Clinical AI Oversight' --notes 'Educational short; human oversight and source verification.'
+          fi
