@@ -1,0 +1,59 @@
+name: VOCE daily clinical AI oversight
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/voce-daily-2026-12-01.yml
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
+          pip install "kokoro>=0.9.4" soundfile numpy pillow
+      - name: Render original educational short
+        run: |
+          python - <<'PY'
+          from kokoro import KPipeline
+          from PIL import Image, ImageDraw, ImageFont
+          import numpy as np, soundfile as sf, subprocess
+          from pathlib import Path
+          p=KPipeline(lang_code='a')
+          scenes=[
+          ("Clinical AI needs oversight","An artificial intelligence agent can organize information, but it can also make mistakes. In healthcare, a confident answer is not the same as a verified clinical finding."),
+          ("Verify before acting","A safer workflow checks the source, protects patient information, and keeps a qualified clinician responsible for decisions. Record uncertainty and escalate unexpected results."),
+          ("Human judgment matters","Automation should support people, not replace accountability. Explore educational resources at voce dot life. [VOCE](/ˈvotʃe/). No one left unheard.")]
+          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          for i,(title,script) in enumerate(scenes):
+              audio=np.concatenate([np.asarray(a) for _,_,a in p(script,voice='af_heart',speed=.85)])
+              sf.write(f'{i}.wav',audio,24000)
+              im=Image.new('RGB',(720,1280),'#054B36')
+              d=ImageDraw.Draw(im)
+              d.text((56,95),'VOCE',font=ImageFont.truetype(bold,56),fill='#EFEAE0')
+              d.line((56,185,664,185),fill='#EFEAE0',width=3)
+              import textwrap
+              d.multiline_text((56,350),'\n'.join(textwrap.wrap(title,18)),font=ImageFont.truetype(bold,60),fill='#EFEAE0',spacing=18)
+              d.text((56,1050),'voce.life',font=ImageFont.truetype(font,40),fill='#EFEAE0')
+              d.text((56,1130),'No one left unheard',font=ImageFont.truetype(font,30),fill='#EFEAE0')
+              im.save(f'{i}.png')
+              subprocess.run(['ffmpeg','-y','-loop','1','-i',f'{i}.png','-i',f'{i}.wav','-c:v','libx264','-pix_fmt','yuv420p','-r','25','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],check=True)
+          Path('concat.txt').write_text(''.join(f"file '{i}.mp4'\n" for i in range(3)))
+          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','VOCE_Clinical_AI_Oversight.mp4'],check=True)
+          PY
+      - name: Validate
+        run: |
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1 VOCE_Clinical_AI_Oversight.mp4 | grep codec_name=aac
+          ffprobe -v error -show_entries format=duration -of csv=p=0 VOCE_Clinical_AI_Oversight.mp4 | awk '{if ($1<30 || $1>45) exit 1}'
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create daily-2026-12-01 VOCE_Clinical_AI_Oversight.mp4 --title "VOCE Clinical AI Oversight" --notes "Educational short; human oversight and source verification."
