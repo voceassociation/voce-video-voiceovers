@@ -24,7 +24,7 @@ jobs:
           python - <<'PY'
           from kokoro import KPipeline
           from PIL import Image, ImageDraw, ImageFont
-          import numpy as np, soundfile as sf, subprocess
+          import numpy as np, soundfile as sf, subprocess, math, textwrap
           from pathlib import Path
           p=KPipeline(lang_code='a')
           scenes=[
@@ -36,30 +36,64 @@ jobs:
           for i,(title,script) in enumerate(scenes):
               audio=np.concatenate([np.asarray(a) for _,_,a in p(script,voice='af_heart',speed=.85)])
               sf.write(f'{i}.wav',audio,24000)
-              im=Image.new('RGB',(720,1280),'#054B36')
-              d=ImageDraw.Draw(im)
-              d.text((56,95),'VOCE',font=ImageFont.truetype(bold,56),fill='#EFEAE0')
-              d.line((56,185,664,185),fill='#EFEAE0',width=3)
-              import textwrap
-              d.multiline_text((56,350),'\n'.join(textwrap.wrap(title,18)),font=ImageFont.truetype(bold,60),fill='#EFEAE0',spacing=18)
-              d.text((56,1050),'voce.life',font=ImageFont.truetype(font,40),fill='#EFEAE0')
-              d.text((56,1130),'No one left unheard',font=ImageFont.truetype(font,30),fill='#EFEAE0')
-              im.save(f'{i}.png')
-              subprocess.run(['ffmpeg','-y','-loop','1','-i',f'{i}.png','-i',f'{i}.wav','-c:v','libx264','-pix_fmt','yuv420p','-r','25','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],check=True)
+              fps=25
+              enc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','720x1280','-framerate',str(fps),'-i','-','-i',f'{i}.wav','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],stdin=subprocess.PIPE)
+              ivory='#EFEAE0'
+              for frame in range(math.ceil(len(audio)/24000*fps)):
+                  t=frame/fps
+                  im=Image.new('RGB',(720,1280),'#054B36')
+                  d=ImageDraw.Draw(im)
+                  d.text((55,145),'VOCE',font=ImageFont.truetype(bold,43),fill=ivory)
+                  d.line((55,205,600,205),fill=ivory,width=2)
+                  d.multiline_text((55,240),'\\n'.join(textwrap.wrap(title,24)),font=ImageFont.truetype(bold,39),fill=ivory,spacing=8)
+                  d.rounded_rectangle((55,365,600,775),radius=30,fill='#123C32',outline='#8CB6A4',width=2)
+                  if i==0:
+                      for j in range(12):
+                          x=85+(j*83+t*55)%470
+                          y=420+(j*71)%285+12*math.sin(t*2+j)
+                          d.ellipse((x-19,y-12,x+19,y+12),fill='#B86B69',outline='#E5A19A',width=3)
+                      for j in range(4):
+                          x=105+(j*121+t*38)%430
+                          y=465+j*65
+                          pts=[(x+k*5,y+10*math.sin(k*.7+t*3)) for k in range(12)]
+                          d.line(pts,fill='#F2D18A',width=5)
+                      label='Blood sample  /  DNA fragments'
+                  elif i==1:
+                      for j in range(18):
+                          x=95+(j*73)%450
+                          y=410+(j*53)%300
+                          d.ellipse((x-14,y-14,x+14,y+14),outline='#8CB6A4',width=2)
+                      x=110+(t*42)%390
+                      d.line([(x+k*6,540+12*math.sin(k*.8+t)) for k in range(10)],fill='#F2D18A',width=5)
+                      label='Low DNA shedding can limit detection'
+                  else:
+                      for j,word in enumerate(['Blood test','Tissue testing','Clinical review']):
+                          y=410+j*105
+                          active=int(t/2)%3==j
+                          d.rounded_rectangle((95,y,555,y+65),radius=15,fill='#356C57' if active else '#214D40',outline=ivory,width=2)
+                          d.text((115,y+17),word,font=ImageFont.truetype(font,26),fill=ivory)
+                          if j<2: d.line((325,y+65,325,y+105),fill=ivory,width=3)
+                      label='Interpret results together'
+                  d.text((55,800),label,font=ImageFont.truetype(font,24),fill=ivory)
+                  d.text((55,850),'voce.life',font=ImageFont.truetype(bold,30),fill=ivory)
+                  d.text((55,895),'No one left unheard',font=ImageFont.truetype(font,25),fill=ivory)
+                  enc.stdin.write(im.tobytes())
+              enc.stdin.close()
+              if enc.wait()!=0: raise RuntimeError('Animated encoding failed')
           Path('concat.txt').write_text(''.join(f"file '{i}.mp4'\n" for i in range(3)))
-          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','VOCE_Liquid_Biopsy.mp4'],check=True)
+          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','VOCE_Liquid_Biopsy_Animated.mp4'],check=True)
           PY
       - name: Validate
         run: |
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1 VOCE_Liquid_Biopsy.mp4 | grep codec_name=aac
-          ffprobe -v error -show_entries format=duration -of csv=p=0 VOCE_Liquid_Biopsy.mp4 | awk '{if ($1<30 || $1>45) exit 1}'
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1 VOCE_Liquid_Biopsy_Animated.mp4 | grep codec_name=aac
+          ffprobe -v error -show_entries format=duration -of csv=p=0 VOCE_Liquid_Biopsy_Animated.mp4 | awk '{if ($1<30 || $1>45) exit 1}'
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ffmpeg -v error -i VOCE_Liquid_Biopsy.mp4 -f null -
-          if gh release view daily-2026-12-03 >/dev/null 2>&1; then
-            gh release upload daily-2026-12-03 VOCE_Liquid_Biopsy.mp4 --clobber
+          ffmpeg -v error -i VOCE_Liquid_Biopsy_Animated.mp4 -f null -
+          if gh release view daily-2026-12-03-v2 >/dev/null 2>&1; then
+            gh release upload daily-2026-12-03-v2 VOCE_Liquid_Biopsy_Animated.mp4 --clobber
           else
-            gh release create daily-2026-12-03 VOCE_Liquid_Biopsy.mp4 --title 'VOCE Liquid Biopsy' --notes 'Educational short; ASCO guideline: https://doi.org/10.1200/OP-26-00311; ESMO: https://doi.org/10.1016/j.annonc.2022.05.520.'
+            gh release create daily-2026-12-03-v2 VOCE_Liquid_Biopsy_Animated.mp4 --title 'VOCE Liquid Biopsy' --notes 'Educational short; ASCO guideline: https://doi.org/10.1200/OP-26-00311; ESMO: https://doi.org/10.1016/j.annonc.2022.05.520.'
           fi
