@@ -19,6 +19,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng fonts-dejavu-core
           pip install "kokoro>=0.9.4" soundfile numpy pillow
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
       - name: Render original educational short
         run: |
           python - <<'PY'
@@ -31,69 +33,94 @@ jobs:
           ("Liquid biopsy","A liquid biopsy can look for tiny fragments of tumor DNA in a blood sample. In selected cancers, validated tests can help doctors identify genetic changes relevant to treatment."),
           ("A negative result has limits","Some tumors release very little DNA into the blood. A negative result does not rule out cancer or a genetic alteration. Tissue testing may still be necessary."),
           ("Clinical context matters","Results need expert interpretation. Explore educational resources at [VOCE](/ˈvotʃe/) dot life. [VOCE](/ˈvotʃe/). No one left unheard.")]
-          font='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
-          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          from PIL import ImageFilter
+          rng=np.random.default_rng(42)
+          W,H=720,1280
+          yy,xx=np.mgrid[0:H,0:W]
+          glow=np.exp(-((xx-350)**2/180000+(yy-580)**2/240000))
+          bg=np.stack([5+18*glow,40+35*glow,29+24*glow],axis=-1).astype('uint8')
+          base=Image.fromarray(bg)
+          def font(path,size,weight):
+              f=ImageFont.truetype(path,size)
+              axes=f.get_variation_axes()
+              f.set_variation_by_axes([weight if b'Weight'==ax['name'] else ax['default'] for ax in axes])
+              return f
+          logo=font('Cormorant.ttf',66,500)
+          titlefont=font('Cormorant.ttf',60,400)
+          body=font('Inter.ttf',25,400)
+          small=font('Inter.ttf',19,400)
+          # Shaded biconcave erythrocyte sprite, with a soft specular rim.
+          sy,sx=np.mgrid[-1:1:160j,-1:1:160j]
+          rad=np.sqrt(sx*sx+sy*sy)
+          ring=np.exp(-((rad-.66)/.23)**2)
+          light=np.clip(.22+.65*ring-.19*sx-.18*sy,0,1)
+          rgba=np.stack([75+155*light,22+72*light,28+65*light,255*np.clip((1-rad)*20,0,1)],axis=-1).astype('uint8')
+          cell=Image.fromarray(rgba,'RGBA')
+          particles=rng.uniform([0,0,.25,0],[720,560,1.3,6.28],(24,4))
+          ivory='#EFEAE0'
           for i,(title,script) in enumerate(scenes):
               audio=np.concatenate([np.asarray(a) for _,_,a in p(script,voice='af_heart',speed=.85)])
               sf.write(f'{i}.wav',audio,24000)
               fps=25
-              enc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','720x1280','-framerate',str(fps),'-i','-','-i',f'{i}.wav','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],stdin=subprocess.PIPE)
-              ivory='#EFEAE0'
+              enc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pixel_format','rgb24','-video_size','720x1280','-framerate',str(fps),'-i','-','-i',f'{i}.wav','-c:v','libx264','-preset','fast','-crf','19','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],stdin=subprocess.PIPE)
               for frame in range(math.ceil(len(audio)/24000*fps)):
                   t=frame/fps
-                  im=Image.new('RGB',(720,1280),'#054B36')
+                  im=base.copy().convert('RGBA')
+                  for x,y,z,phase in sorted(particles,key=lambda q:q[2]):
+                      px=(x+t*28*z)%820-50
+                      py=330+y+18*math.sin(t*.6+phase)
+                      size=int(95*z)
+                      sp=cell.resize((size,max(12,int(size*(.48+.35*abs(math.cos(t*.5+phase)))))),Image.Resampling.BICUBIC).rotate(35*math.sin(t*.5+phase),resample=Image.Resampling.BICUBIC,expand=True)
+                      if z<.65: sp=sp.filter(ImageFilter.GaussianBlur(2))
+                      im.alpha_composite(sp,(int(px),int(py)))
                   d=ImageDraw.Draw(im)
-                  d.text((55,145),'VOCE',font=ImageFont.truetype(bold,43),fill=ivory)
-                  d.line((55,205,600,205),fill=ivory,width=2)
-                  d.multiline_text((55,240),'\\n'.join(textwrap.wrap(title,24)),font=ImageFont.truetype(bold,39),fill=ivory,spacing=8)
-                  d.rounded_rectangle((55,365,600,775),radius=30,fill='#123C32',outline='#8CB6A4',width=2)
-                  if i==0:
-                      for j in range(12):
-                          x=85+(j*83+t*55)%470
-                          y=420+(j*71)%285+12*math.sin(t*2+j)
-                          d.ellipse((x-19,y-12,x+19,y+12),fill='#B86B69',outline='#E5A19A',width=3)
-                      for j in range(4):
-                          x=105+(j*121+t*38)%430
-                          y=465+j*65
-                          pts=[(x+k*5,y+10*math.sin(k*.7+t*3)) for k in range(12)]
-                          d.line(pts,fill='#F2D18A',width=5)
-                      label='Blood sample  /  DNA fragments'
-                  elif i==1:
-                      for j in range(18):
-                          x=95+(j*73)%450
-                          y=410+(j*53)%300
-                          d.ellipse((x-14,y-14,x+14,y+14),outline='#8CB6A4',width=2)
-                      x=110+(t*42)%390
-                      d.line([(x+k*6,540+12*math.sin(k*.8+t)) for k in range(10)],fill='#F2D18A',width=5)
-                      label='Low DNA shedding can limit detection'
-                  else:
-                      for j,word in enumerate(['Blood test','Tissue testing','Clinical review']):
-                          y=410+j*105
-                          active=int(t/2)%3==j
-                          d.rounded_rectangle((95,y,555,y+65),radius=15,fill='#356C57' if active else '#214D40',outline=ivory,width=2)
-                          d.text((115,y+17),word,font=ImageFont.truetype(font,26),fill=ivory)
-                          if j<2: d.line((325,y+65,325,y+105),fill=ivory,width=3)
-                      label='Interpret results together'
-                  d.text((55,800),label,font=ImageFont.truetype(font,24),fill=ivory)
-                  d.text((55,850),'voce.life',font=ImageFont.truetype(bold,30),fill=ivory)
-                  d.text((55,895),'No one left unheard',font=ImageFont.truetype(font,25),fill=ivory)
-                  enc.stdin.write(im.tobytes())
+                  # Molecular double helix: perspective, depth ordering, shaded beads.
+                  for k in range(29 if i!=1 else 13):
+                      theta=k*.47+t*.95
+                      cy=380+k*(13 if i!=1 else 29)
+                      cx=350+24*math.sin(k*.12+t*.3)
+                      amp=85+12*math.sin(t*.4)
+                      x1=cx+amp*math.cos(theta); x2=cx-amp*math.cos(theta)
+                      z=math.sin(theta)
+                      d.line((x1,cy,x2,cy),fill=(142,168,145,255),width=3)
+                      for x,depth in [(x1,z),(x2,-z)]:
+                          rr=5+3*(depth+1)
+                          col=(int(170+35*depth),int(190+25*depth),int(155+25*depth),255)
+                          d.ellipse((x-rr,cy-rr,x+rr,cy+rr),fill=col)
+                          d.ellipse((x-rr*.5,cy-rr*.6,x,cy),fill=ivory)
+                  # Editorial typography in safe area; no panels or stock icons.
+                  d.rectangle((0,0,720,310),fill='#054B36')
+                  x=56
+                  for ch in 'VOCE':
+                      d.text((x,125),ch,font=logo,fill=ivory)
+                      x+=logo.getlength(ch)+3.6
+                  d.text((57,215),'ONCOLOGY  /  SCIENCE IN FOCUS',font=small,fill=ivory)
+                  d.line((56,258,610,258),fill='#A2B7A4',width=1)
+                  d.rectangle((0,790,720,1280),fill='#054B36')
+                  headings=['Liquid biopsy','Detection has limits','Clinical interpretation']
+                  captions=['Circulating tumour DNA','A negative result is not exclusion','Blood and tissue evidence']
+                  d.text((56,795),headings[i],font=titlefont,fill=ivory)
+                  d.text((56,875),captions[i],font=body,fill=ivory)
+                  d.text((56,935),'voce.life  /  No one left unheard',font=small,fill=ivory)
+                  fade=min(1,t/.35,(len(audio)/24000-t)/.35)
+                  if fade<1: im=Image.blend(Image.new('RGBA',(W,H),'#054B36'),im,max(0,fade))
+                  enc.stdin.write(im.convert('RGB').tobytes())
               enc.stdin.close()
-              if enc.wait()!=0: raise RuntimeError('Animated encoding failed')
+              if enc.wait()!=0: raise RuntimeError('Encoding failed')
           Path('concat.txt').write_text(''.join(f"file '{i}.mp4'\n" for i in range(3)))
-          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','VOCE_Liquid_Biopsy_Animated.mp4'],check=True)
+          subprocess.run(['ffmpeg','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','VOCE_Liquid_Biopsy_VVIC.mp4'],check=True)
           PY
       - name: Validate
         run: |
-          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1 VOCE_Liquid_Biopsy_Animated.mp4 | grep codec_name=aac
-          ffprobe -v error -show_entries format=duration -of csv=p=0 VOCE_Liquid_Biopsy_Animated.mp4 | awk '{if ($1<30 || $1>45) exit 1}'
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of default=nw=1 VOCE_Liquid_Biopsy_VVIC.mp4 | grep codec_name=aac
+          ffprobe -v error -show_entries format=duration -of csv=p=0 VOCE_Liquid_Biopsy_VVIC.mp4 | awk '{if ($1<30 || $1>45) exit 1}'
       - name: Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ffmpeg -v error -i VOCE_Liquid_Biopsy_Animated.mp4 -f null -
-          if gh release view daily-2026-12-03-v2 >/dev/null 2>&1; then
-            gh release upload daily-2026-12-03-v2 VOCE_Liquid_Biopsy_Animated.mp4 --clobber
+          ffmpeg -v error -i VOCE_Liquid_Biopsy_VVIC.mp4 -f null -
+          if gh release view daily-2026-12-03-v3 >/dev/null 2>&1; then
+            gh release upload daily-2026-12-03-v3 VOCE_Liquid_Biopsy_VVIC.mp4 --clobber
           else
-            gh release create daily-2026-12-03-v2 VOCE_Liquid_Biopsy_Animated.mp4 --title 'VOCE Liquid Biopsy' --notes 'Educational short; ASCO guideline: https://doi.org/10.1200/OP-26-00311; ESMO: https://doi.org/10.1016/j.annonc.2022.05.520.'
+            gh release create daily-2026-12-03-v3 VOCE_Liquid_Biopsy_VVIC.mp4 --title 'VOCE Liquid Biopsy' --notes 'Educational short; ASCO guideline: https://doi.org/10.1200/OP-26-00311; ESMO: https://doi.org/10.1016/j.annonc.2022.05.520.'
           fi
