@@ -1,0 +1,161 @@
+name: VOCE daily teach-back
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/voce-daily-2026-12-10.yml
+permissions:
+  contents: write
+concurrency:
+  group: voce-daily-2026-12-10
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          pip install "kokoro>=0.9.4" soundfile numpy pillow cairosvg
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
+          curl -fL 'https://raw.githubusercontent.com/voceassociation/github/main/voce-wordmark.svg' -o wordmark.svg
+      - name: Render original visual essay
+        run: |
+          python - <<'PY'
+          from kokoro import KPipeline
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter
+          import numpy as np, soundfile as sf, subprocess, math, io, cairosvg, json
+          from pathlib import Path
+          p=KPipeline(lang_code='a')
+          scenes=[["Explain clearly","When a clinician asks, do you understand, a patient may say yes even when the instructions are unclear. Teach-back takes a different approach."],["Listen for understanding","Ask the patient to describe the next steps in their own words. This checks the quality of the explanation, not the intelligence of the patient."],["Clarify. Then check again.","If something is missing, explain it differently and check again. Explore health education with [VOCE](/ˈvotʃe/) dot life. No one left unheard."]]
+          W,H=720,1280
+          fps=25
+          ivory='#EFEAE0'
+          green='#054B36'
+          yy,xx=np.mgrid[0:H,0:W]
+          g=np.exp(-((xx-350)**2/140000+(yy-555)**2/125000))
+          base=Image.fromarray(np.stack([5+19*g,52+39*g,36+27*g],-1).astype('uint8')).convert('RGBA')
+          def font(path,size,weight):
+              f=ImageFont.truetype(path,size)
+              f.set_variation_by_axes([weight if a['name']==b'Weight' else a['default'] for a in f.get_variation_axes()])
+              return f
+          title=font('Cormorant.ttf',61,500)
+          body=font('Inter.ttf',24,400)
+          small=font('Inter.ttf',19,400)
+          svg=Path('wordmark.svg').read_text().replace('#0f3d32',ivory)
+          logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=195,output_height=61))).convert('RGBA')
+          rng=np.random.default_rng(1210)
+          dust=rng.uniform([0,310,0,0],[720,790,1,6.283],(100,4))
+          voices=[]
+          for _,s in scenes:
+              voices.append(np.concatenate([np.asarray(a) for _,_,a in p(s,voice='af_heart',speed=.85)]))
+          raw=sum(len(a) for a in voices)/24000
+          target=min(43,max(32,raw))
+          tempo=raw/target
+          if not .7<=tempo<=1.4: raise RuntimeError('Unexpected narration duration')
+          for i,((heading,s),audio) in enumerate(zip(scenes,voices)):
+              sf.write(f'{i}.wav',audio,24000)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{i}.wav','-af',f'atempo={tempo}','-ar','24000',f'{i}-paced.wav'],check=True)
+              audio,rate=sf.read(f'{i}-paced.wav')
+              sec=len(audio)/rate
+              enc=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r',str(fps),'-i','-','-i',f'{i}-paced.wav','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],stdin=subprocess.PIPE)
+              for frame in range(math.ceil(sec*fps)):
+                  t=frame/fps
+                  im=base.copy()
+                  d=ImageDraw.Draw(im)
+                  for x,y,z,ph in dust:
+                      px=(x+16*t*(z+.25))%720
+                      py=y+8*math.sin(t*.7+ph)
+                      r=1+z*2
+                      c=int(65+z*45)
+                      d.ellipse((px-r,py-r,px+r,py+r),fill=(c,c+35,c+20,255))
+                  # Two projected, interlaced signal ribbons: a visual metaphor for explanation and feedback.
+                  paths=[]
+                  for strand in range(2):
+                      pts=[]
+                      for k in range(120):
+                          u=k/119
+                          a=2*math.pi*u+(.5*t if strand==0 else -.5*t)+strand*math.pi
+                          if i==0 and strand==1: a+=.85
+                          if i==1 and strand==1: a+=.85*(1-u)
+                          x=310+190*math.cos(a)
+                          y=555+146*math.sin(a)+37*math.sin(2*a)
+                          z=math.sin(a+.8+t*.23)
+                          pts.append((x,y,z))
+                      paths.append(pts)
+                  pieces=[]
+                  for strand,pts in enumerate(paths):
+                      for k in range(len(pts)-1): pieces.append((pts[k][2],strand,k,pts[k],pts[k+1]))
+                  glow=Image.new('RGBA',(W,H))
+                  gd=ImageDraw.Draw(glow)
+                  for z,strand,k,a,b in sorted(pieces):
+                      c=(189,169,108) if strand==0 else (113,202,171)
+                      alpha=int(90+70*(z+1)/2)
+                      gd.line((a[0],a[1],b[0],b[1]),fill=(*c,alpha),width=20)
+                  im=Image.alpha_composite(im,glow.filter(ImageFilter.GaussianBlur(15)))
+                  d=ImageDraw.Draw(im)
+                  for z,strand,k,a,b in sorted(pieces):
+                      c=(206,185,130) if strand==0 else (122,217,185)
+                      factor=.55+.45*(z+1)/2
+                      col=tuple(int(v*factor) for v in c)
+                      width=int(5+5*(z+1)/2)
+                      d.line((a[0],a[1],b[0],b[1]),fill=(*col,255),width=width)
+                      if (k-int(t*28))%37==0:
+                          r=width+2
+                          d.ellipse((a[0]-r,a[1]-r,a[0]+r,a[1]+r),fill=ivory)
+                  im.alpha_composite(logo,(56,115))
+                  d=ImageDraw.Draw(im)
+                  d.text((56,210),'HEALTH LITERACY  /  CLINICAL EDUCATION',font=small,fill=ivory)
+                  d.line((56,253,610,253),fill='#92B1A2',width=1)
+                  d.text((56,787),heading,font=title,fill=ivory)
+                  caption=['A question is not confirmation','Ask for the next steps in their own words','Check the explanation, not the patient'][i]
+                  d.text((56,870),caption,font=body,fill=ivory)
+                  d.text((56,953),'voce.life  /  No one left unheard',font=small,fill=ivory)
+                  d.text((56,1040),f'0{i+1} / 03',font=small,fill='#9BB8AA')
+                  fade=max(0,min(1,t/.3,(sec-t)/.3))
+                  im=Image.blend(Image.new('RGBA',(W,H),green),im,fade)
+                  if frame==int(sec*fps/2): im.convert('RGB').save(f'preview-{i}.jpg',quality=93)
+                  enc.stdin.write(im.convert('RGB').tobytes())
+              enc.stdin.close()
+              if enc.wait()!=0: raise RuntimeError('Encoding failed')
+          Path('concat.txt').write_text(''.join(f"file '{i}.mp4'\n" for i in range(3)))
+          subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','-movflags','+faststart','VOCE_Teach_Back_VVIC.mp4'],check=True)
+          PY
+      - name: Validate duration and audio
+        run: |
+          ffprobe -v error -show_streams -show_format -of json VOCE_Teach_Back_VVIC.mp4 > validation.json
+          python - <<'PY'
+          import json
+          d=json.load(open('validation.json'))
+          assert 30<=float(d['format']['duration'])<=45
+          assert any(s['codec_name']=='aac' for s in d['streams'])
+          assert any(s.get('width')==720 and s.get('height')==1280 for s in d['streams'])
+          PY
+          ffmpeg -v error -i VOCE_Teach_Back_VVIC.mp4 -f null -
+          ffmpeg -hide_banner -i VOCE_Teach_Back_VVIC.mp4 -af volumedetect -vn -f null - 2> audio-check.txt
+          cat audio-check.txt
+          python - <<'PY'
+          import re
+          s=open('audio-check.txt').read()
+          assert float(re.search(r'mean_volume: (-?[0-9.]+) dB',s).group(1))>-45
+          PY
+          curl -L -sS --max-time 20 -o /dev/null -w '%{http_code}\n' https://voce.life/health-agent > health-link-status.txt || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teach-back-validation
+          path: |
+            preview-*.jpg
+            validation.json
+            audio-check.txt
+            health-link-status.txt
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create daily-2026-12-10 VOCE_Teach_Back_VVIC.mp4 validation.json health-link-status.txt --title 'VOCE Teach-Back' --notes 'Original medical education short. Source: https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html. Official VOCE SVG; Kokoro af_heart; procedural projected signal ribbons; FFmpeg. Not clinical footage.'
