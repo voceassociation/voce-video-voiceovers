@@ -24,7 +24,6 @@ jobs:
           pip install "kokoro>=0.9.4" soundfile numpy pillow cairosvg
           curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
           curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
-          curl -fL 'https://raw.githubusercontent.com/voceassociation/github/main/voce-wordmark.svg' -o wordmark.svg
       - name: Render original visual essay
         run: |
           python - <<'PY'
@@ -48,8 +47,7 @@ jobs:
           title=font('Cormorant.ttf',61,500)
           body=font('Inter.ttf',24,400)
           small=font('Inter.ttf',19,400)
-          svg=Path('wordmark.svg').read_text().replace('#0f3d32',ivory)
-          logo=Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(),output_width=195,output_height=61))).convert('RGBA')
+          brand=font('Cormorant.ttf',100,500)
           rng=np.random.default_rng(1210)
           dust=rng.uniform([0,310,0,0],[720,790,1,6.283],(100,4))
           voices=[]
@@ -109,15 +107,15 @@ jobs:
                       if (k-int(t*28))%37==0:
                           r=width+2
                           d.ellipse((a[0]-r,a[1]-r,a[0]+r,a[1]+r),fill=ivory)
-                  im.alpha_composite(logo,(56,115))
                   d=ImageDraw.Draw(im)
-                  d.text((56,210),'HEALTH LITERACY  /  CLINICAL EDUCATION',font=small,fill=ivory)
-                  d.line((56,253,610,253),fill='#92B1A2',width=1)
-                  d.text((56,787),heading,font=title,fill=ivory)
+                  d.text((76,150),'VOCE',font=brand,fill=ivory)
+                  d.text((76,275),'HEALTH LITERACY  /  CLINICAL EDUCATION',font=small,fill=ivory)
+                  d.line((76,315,590,315),fill='#92B1A2',width=1)
+                  d.text((56,745),heading,font=title,fill=ivory)
                   caption=['A question is not confirmation','Ask for the next steps in their own words','Check the explanation, not the patient'][i]
-                  d.text((56,870),caption,font=body,fill=ivory)
-                  d.text((56,953),'voce.life  /  No one left unheard',font=small,fill=ivory)
-                  d.text((56,1040),f'0{i+1} / 03',font=small,fill='#9BB8AA')
+                  d.text((56,820),caption,font=body,fill=ivory)
+                  d.text((56,880),'voce.life  /  No one left unheard',font=small,fill=ivory)
+                  d.text((56,920),f'0{i+1} / 03',font=small,fill='#9BB8AA')
                   fade=max(0,min(1,t/.3,(sec-t)/.3))
                   im=Image.blend(Image.new('RGBA',(W,H),green),im,fade)
                   if frame==int(sec*fps/2): im.convert('RGB').save(f'preview-{i}.jpg',quality=93)
@@ -158,4 +156,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create daily-2026-12-10 VOCE_Teach_Back_VVIC.mp4 validation.json health-link-status.txt --title 'VOCE Teach-Back' --notes 'Original medical education short. Source: https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html. Official VOCE SVG; Kokoro af_heart; procedural projected signal ribbons; FFmpeg. Not clinical footage.'
+          gh release create daily-2026-12-13-teach-back-v2 VOCE_Teach_Back_VVIC.mp4 validation.json health-link-status.txt preview-*.jpg --title 'VOCE Teach-Back — typography correction' --notes 'Original medical education short. Source: https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html. Site typography Cormorant Garamond 500, plain VOCE without symbol; Kokoro af_heart; procedural projected signal ribbons; FFmpeg. Not clinical footage.'
