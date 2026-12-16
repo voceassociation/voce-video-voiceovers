@@ -6,7 +6,8 @@
   "script": "What does a single blood test reveal about the last three months? Hemoglobin A one C measures the fraction of hemoglobin that has glucose attached to it. Because red blood cells circulate for months, the result reflects average glucose over time. It can help identify prediabetes, but it does not show individual glucose spikes. Some anemias and recent blood loss can alter the result. Clinicians interpret it alongside other information. Explore the evidence at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
   "sources": [
     "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
-    "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html"
+    "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html",
+    "https://pubmed.ncbi.nlm.nih.gov/18540046/"
   ],
   "history": {
     "metricool_brand": 7090850,
@@ -52,5 +53,18 @@
     "id": null,
     "youtube_url": null
   },
-  "cost_additional_eur": 0
+  "cost_additional_eur": 0,
+  "brand": {
+    "source": "https://voce.life/health-agent",
+    "observed_wordmark": "VOCE",
+    "font_family": "Cormorant Garamond",
+    "weight": 500,
+    "reference_size_px": 37.6,
+    "reference_tracking_px": 2.068,
+    "tracking_em": 0.055
+  },
+  "strategy_refs": [
+    "https://github.com/voceassociation/github/issues/61",
+    "https://github.com/voceassociation/github/blob/main/docs/VOCE-GLOBAL-AGENT-NETWORK.md"
+  ]
 }
