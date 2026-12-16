@@ -72,7 +72,20 @@
     "media_url": "https://static.metricool.com/planner/202612/7090850-file-2659816123518088715.mp4",
     "youtube_url": null,
     "error": "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:352613795929'.",
-    "checked_utc": "2026-12-16T07:36:33.753Z"
+    "checked_utc": "2026-12-16T07:36:33.753Z",
+    "studio_check": {
+      "date_local": "2026-12-16",
+      "filter": "Title contains HbA1c",
+      "result": "No matching videos",
+      "verified": true
+    },
+    "recovery": {
+      "automation_id": "6b0aa1571cc88191a589a5a657b9fb18",
+      "scheduled_local": "2026-12-16T10:00:00+01:00",
+      "quota_reset_reference": "https://developers.google.com/youtube/data/determine_quota_cost",
+      "quota_reset_local": "2026-12-16T09:00:00+01:00",
+      "condition": "verify state, only retry after daily quota reset; no duplicate and no additional costs"
+    }
   },
   "cost_additional_eur": 0,
   "brand": {
@@ -88,5 +101,9 @@
     "https://github.com/voceassociation/github/issues/61",
     "https://github.com/voceassociation/github/blob/main/docs/VOCE-GLOBAL-AGENT-NETWORK.md"
   ],
-  "health_link_http": 200
+  "health_link_http": 200,
+  "analytics": {
+    "queries": "Metricool YTVP04/05/06/08/17 Dec13–16",
+    "result": "rows empty; views/retention unavailable, not zero"
+  }
 }
