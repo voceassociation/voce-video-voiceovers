@@ -44,13 +44,32 @@
     "commit": "d29ca3896f6f4d26f21f4200e23adb302f3f99bc",
     "actions_run": 49744108618,
     "engine": "CPU Python/Pillow/NumPy procedural, FFmpeg, Kokoro af_heart 0.85",
-    "status": "RENDERING"
+    "status": "RELEASE_VERIFIED",
+    "release_url": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-16-hba1c",
+    "mp4_sha256": "714f09cebebf80c866aba9658e5cb4e8653c101843bb556f82761da63527330f",
+    "duration_seconds": 37.979333,
+    "width": 720,
+    "height": 1280,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate_hz": 24000,
+    "mean_volume_db": -25.7,
+    "max_volume_db": -4.4,
+    "visual_QA": "All three rendered previews and eight actual MP4 frames reviewed; no clipping of wordmark/heading/site/signature; audio track measured, subjective voice audition unsupported",
+    "download_verified": true,
+    "actions_conclusion": "success",
+    "qa_artifact": 16974175501
   },
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Accessible page observed 2026-12-16",
   "publication": {
-    "status": "NOT_SUBMITTED",
-    "id": null,
+    "status": "PENDING",
+    "metricool_post_id": 470703243,
+    "metricool_uuid": "-5813523285683974292",
+    "scheduled_local": "2026-12-16T08:36:00",
+    "timezone": "Europe/Podgorica",
+    "planner_url": "https://app.metricool.com/planner/calendar?blogId=7090850&openWithPostUuid=-5813523285683974292",
+    "media_url": "https://static.metricool.com/planner/202612/7090850-file-2659816123518088715.mp4",
     "youtube_url": null
   },
   "cost_additional_eur": 0,
@@ -66,5 +85,6 @@
   "strategy_refs": [
     "https://github.com/voceassociation/github/issues/61",
     "https://github.com/voceassociation/github/blob/main/docs/VOCE-GLOBAL-AGENT-NETWORK.md"
-  ]
+  ],
+  "health_link_http": 200
 }
