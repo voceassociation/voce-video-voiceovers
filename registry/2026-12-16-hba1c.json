@@ -63,14 +63,16 @@
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Accessible page observed 2026-12-16",
   "publication": {
-    "status": "PENDING",
+    "status": "ERROR",
     "metricool_post_id": 470703243,
     "metricool_uuid": "-5813523285683974292",
     "scheduled_local": "2026-12-16T08:36:00",
     "timezone": "Europe/Podgorica",
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7090850&openWithPostUuid=-5813523285683974292",
     "media_url": "https://static.metricool.com/planner/202612/7090850-file-2659816123518088715.mp4",
-    "youtube_url": null
+    "youtube_url": null,
+    "error": "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:352613795929'.",
+    "checked_utc": "2026-12-16T07:36:33.753Z"
   },
   "cost_additional_eur": 0,
   "brand": {
