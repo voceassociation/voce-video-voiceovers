@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-16",
+  "topic": "HbA1c / preventive medicine",
+  "angle": "Biological mechanism of glycated hemoglobin, longitudinal average and limitations from red cell lifespan; not sensor efficacy, drugs or interventions",
+  "language": "en",
+  "script": "What does a single blood test reveal about the last three months? Hemoglobin A one C measures the fraction of hemoglobin that has glucose attached to it. Because red blood cells circulate for months, the result reflects average glucose over time. It can help identify prediabetes, but it does not show individual glucose spikes. Some anemias and recent blood loss can alter the result. Clinicians interpret it alongside other information. Explore the evidence at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+    "https://www.cdc.gov/diabetes/diabetes-testing/prediabetes-a1c-test.html"
+  ],
+  "history": {
+    "metricool_brand": 7090850,
+    "reviewed_windows": [
+      "2026-09-25/2026-10-25",
+      "2026-10-26/2026-11-25",
+      "2026-11-26/2026-12-15",
+      "2026-12-16/2027-01-16"
+    ],
+    "excluded": [
+      "GeneMind/R5TF8A1Kja8",
+      "Syrebo/nco5JiBPXT4",
+      "Liquid Biopsy/K9MXKK0jkbw,I0qrvt2c24s,EpALeshdBZI",
+      "Clinical AI Oversight/release only",
+      "Teach-Back/az7y8il9OGE (corrected public),17lffIhHiJA (deleted by user)"
+    ],
+    "github_releases_reviewed": 8,
+    "channel_search": [
+      "HbA1c",
+      "hémoglobine glyquée"
+    ],
+    "related_channel_subjects": [
+      "Dexcom G7 sensor efficacy",
+      "duodenal type 2 diabetes trial",
+      "HRS-7535 kidney outcomes",
+      "meal timing/glucose",
+      "metformin microbiota"
+    ],
+    "conclusion": "No matching explanatory angle found in accessible sources; titles/descriptions checked, not transcript-complete archive"
+  },
+  "asset": {
+    "release_tag": "daily-2026-12-16-hba1c",
+    "filename": "VOCE_HbA1c_VVIC.mp4",
+    "commit": "d29ca3896f6f4d26f21f4200e23adb302f3f99bc",
+    "actions_run": 49744108618,
+    "engine": "CPU Python/Pillow/NumPy procedural, FFmpeg, Kokoro af_heart 0.85",
+    "status": "RENDERING"
+  },
+  "health_link": "https://voce.life/health-agent",
+  "health_link_checked": "Accessible page observed 2026-12-16",
+  "publication": {
+    "status": "NOT_SUBMITTED",
+    "id": null,
+    "youtube_url": null
+  },
+  "cost_additional_eur": 0
+}
