@@ -63,7 +63,7 @@
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Accessible page observed 2026-12-16",
   "publication": {
-    "status": "ERROR",
+    "status": "STUDIO_DRAFT_PRIVATE",
     "metricool_post_id": 470703243,
     "metricool_uuid": "-5813523285683974292",
     "scheduled_local": "2026-12-16T08:36:00",
@@ -72,7 +72,7 @@
     "media_url": "https://static.metricool.com/planner/202612/7090850-file-2659816123518088715.mp4",
     "youtube_url": null,
     "error": "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:352613795929'.",
-    "checked_utc": "2026-12-16T07:36:33.753Z",
+    "checked_utc": "2026-12-17T07:35:41.435Z",
     "studio_check": {
       "date_local": "2026-12-16",
       "filter": "Title contains HbA1c",
@@ -80,12 +80,16 @@
       "verified": true
     },
     "recovery": {
-      "automation_id": "6b0aa1571cc88191a589a5a657b9fb18",
-      "scheduled_local": "2026-12-16T10:00:00+01:00",
-      "quota_reset_reference": "https://developers.google.com/youtube/data/determine_quota_cost",
-      "quota_reset_local": "2026-12-16T09:00:00+01:00",
-      "condition": "verify state, only retry after daily quota reset; no duplicate and no additional costs"
-    }
+      "condition": "Resume existing Studio draft; verify ID and activate Public after checks. No new upload or Metricool retry."
+    },
+    "studio_video_id": "ogxErfhJmnQ",
+    "studio_title": "VOCE | HbA1c: What Your Blood Test Actually Measures",
+    "studio_upload": "COMPLETE",
+    "studio_processing": "FINISHED",
+    "studio_visibility": "private",
+    "studio_error": "Browser transport closed during educational subtype setting; subsequent browser helper failed to start: No such file or directory (os error 2).",
+    "studio_step": "Details saved; title, description, sources, hashtags, tags, AI use Yes, made for kids No, paid promotion No, category Education confirmed; public visibility not set.",
+    "studio_draft_url": "https://studio.youtube.com/video/ogxErfhJmnQ/edit"
   },
   "cost_additional_eur": 0,
   "brand": {
