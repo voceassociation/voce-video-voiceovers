@@ -22,11 +22,15 @@
     "conclusion": "Candidate distinct from reviewed prior productions; final full semantic gate pending."
   },
   "asset": {
-    "status": "RENDER_REQUESTED",
+    "status": "RENDERING",
     "engine": "CPU Python/Pillow/NumPy procedural animation, Kokoro af_heart .85, FFmpeg H264/AAC",
     "release_tag": "daily-2026-12-23-lpa",
     "filename": "VOCE_LpA_VVIC.mp4",
-    "workflow": ".github/workflows/voce-daily-2026-12-23-lpa.yml"
+    "workflow": ".github/workflows/voce-daily-2026-12-23-lpa.yml",
+    "commit": "e3ea8051eaea7327bbd58dfe991e057b625e647f",
+    "actions_run": 51297159391,
+    "actions_status": "queued",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51297159391"
   },
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Public page retrieved 2026-12-23",
