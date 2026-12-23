@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "topic": "Lipoprotein(a) / inherited cardiovascular risk",
+  "angle": "Largely inherited lipoprotein concentration, cardiovascular and aortic valve risk, preventive evaluation in context; no diagnosis or treatment efficacy claims",
+  "language": "en",
+  "script": "A standard cholesterol panel may not tell the whole story. Lipoprotein little A, or L P A, is a blood particle whose concentration is largely inherited. Higher levels are linked to a greater risk of atherosclerotic cardiovascular disease and narrowing of the aortic valve. European guidance recommends considering one measurement during adulthood. An elevated result is not a diagnosis. Clinicians interpret it in the context of overall cardiovascular risk. Explore preventive medicine at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://doi.org/10.1093/eurheartj/ehaf190",
+    "https://eas-society.org/wp-content/uploads/2024/01/ehac361.pdf"
+  ],
+  "history": {
+    "studio": "Two long-form videos (GeneMind, Syrebo); Shorts filters Title contains lipoprote and Lp(a) both No matching videos; latest 30 titles reviewed. Further semantic description and related topic review required before publication.",
+    "github_releases_reviewed": 9,
+    "github_release_subjects": [
+      "HbA1c",
+      "Teach-Back (2 versions)",
+      "Liquid Biopsy (3 versions)",
+      "Clinical AI Oversight",
+      "Syrebo",
+      "GeneMind"
+    ],
+    "conclusion": "Candidate distinct from reviewed prior productions; final full semantic gate pending."
+  },
+  "asset": {
+    "status": "RENDER_REQUESTED",
+    "engine": "CPU Python/Pillow/NumPy procedural animation, Kokoro af_heart .85, FFmpeg H264/AAC",
+    "release_tag": "daily-2026-12-23-lpa",
+    "filename": "VOCE_LpA_VVIC.mp4",
+    "workflow": ".github/workflows/voce-daily-2026-12-23-lpa.yml"
+  },
+  "health_link": "https://voce.life/health-agent",
+  "health_link_checked": "Public page retrieved 2026-12-23",
+  "publication": {
+    "status": "PENDING",
+    "method": "YouTube Studio exclusively",
+    "youtube_url": null,
+    "gate": "No upload until expanded semantic check, successful Actions, asset downloaded and duration/audio/visual QA."
+  },
+  "cost_additional_eur": 0
+}
