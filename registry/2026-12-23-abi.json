@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-23",
+  "topic": "Ankle-brachial index / peripheral artery disease",
+  "angle": "Pressure ratio and indications for evaluation rather than universal screening",
+  "language": "en",
+  "script": "Why might a clinician measure blood pressure at your ankle? The ankle brachial index compares systolic pressure at the ankle with pressure in the arm. A low ratio can indicate reduced blood flow from peripheral artery disease. The test helps evaluate suggestive symptoms and may be considered for people at increased risk. Routine screening of all symptom free adults remains uncertain. Results need clinical context. Explore preventive medicine at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/05/09/15/00/2024-guideline-for-lower-extremity-pad",
+    "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index"
+  ],
+  "history": {
+    "studio": "662 Shorts; description filters ankle and artériopath no matches; cheville returned Northland wound-healing trial and ankle movement physiology, different angles. Nine GitHub releases reviewed. Further semantic review before publication.",
+    "excluded_today": "Lp(a), exact French semantic duplicate."
+  },
+  "asset": {
+    "status": "RENDER_PLANNED",
+    "engine": "CPU Python Pillow NumPy / Kokoro af_heart 0.85 / FFmpeg",
+    "release_tag": "daily-2026-12-23-abi",
+    "filename": "VOCE_ABI_VVIC.mp4",
+    "workflow": ".github/workflows/voce-daily-2026-12-23-abi.yml"
+  },
+  "health_link": "https://voce.life/health-agent",
+  "publication": {
+    "status": "PENDING",
+    "method": "YouTube Studio exclusively",
+    "youtube_url": null,
+    "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required"
+  },
+  "cost_additional_eur": 0
+}
