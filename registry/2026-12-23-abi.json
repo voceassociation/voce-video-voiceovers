@@ -13,11 +13,15 @@
     "excluded_today": "Lp(a), exact French semantic duplicate."
   },
   "asset": {
-    "status": "RENDER_PLANNED",
+    "status": "RENDERING",
     "engine": "CPU Python Pillow NumPy / Kokoro af_heart 0.85 / FFmpeg",
     "release_tag": "daily-2026-12-23-abi",
     "filename": "VOCE_ABI_VVIC.mp4",
-    "workflow": ".github/workflows/voce-daily-2026-12-23-abi.yml"
+    "workflow": ".github/workflows/voce-daily-2026-12-23-abi.yml",
+    "commit": "132494238acef73c6cfab7d8c17e7e460d5cb263",
+    "actions_run": 51298221093,
+    "actions_status": "in_progress",
+    "actions_url": null
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
