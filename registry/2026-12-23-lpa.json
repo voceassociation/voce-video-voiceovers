@@ -19,7 +19,7 @@
       "Syrebo",
       "GeneMind"
     ],
-    "conclusion": "Candidate distinct from reviewed prior productions; final full semantic gate pending."
+    "conclusion": "OVERLAP confirmed: Studio description filter lipoprote found existing French Short 'Votre bilan sanguin est excellent. A-t-on mesuré votre risque cardiaque héréditaire?' video ID 8MEIoREIxgM; same Lp(a) mechanism, inherited risk despite normal cholesterol, no translation/republication permitted."
   },
   "asset": {
     "status": "RENDERING",
@@ -35,10 +35,11 @@
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Public page retrieved 2026-12-23",
   "publication": {
-    "status": "PENDING",
+    "status": "EXCLUDED_OVERLAP",
     "method": "YouTube Studio exclusively",
     "youtube_url": null,
-    "gate": "No upload until expanded semantic check, successful Actions, asset downloaded and duration/audio/visual QA."
+    "gate": "DO NOT UPLOAD even if release completes",
+    "overlap_video_id": "8MEIoREIxgM"
   },
   "cost_additional_eur": 0
 }
