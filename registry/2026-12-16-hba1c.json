@@ -63,14 +63,14 @@
   "health_link": "https://voce.life/health-agent",
   "health_link_checked": "Accessible page observed 2026-12-16",
   "publication": {
-    "status": "STUDIO_DRAFT_PRIVATE",
+    "status": "PUBLISHED",
     "metricool_post_id": 470703243,
     "metricool_uuid": "-5813523285683974292",
     "scheduled_local": "2026-12-16T08:36:00",
     "timezone": "Europe/Podgorica",
     "planner_url": "https://app.metricool.com/planner/calendar?blogId=7090850&openWithPostUuid=-5813523285683974292",
     "media_url": "https://static.metricool.com/planner/202612/7090850-file-2659816123518088715.mp4",
-    "youtube_url": null,
+    "youtube_url": "https://www.youtube.com/shorts/ogxErfhJmnQ",
     "error": "Quota exceeded for quota metric 'Video Uploads' and limit 'Video Uploads per day' of service 'youtube.googleapis.com' for consumer 'project_number:352613795929'.",
     "checked_utc": "2026-12-17T07:35:41.435Z",
     "studio_check": {
@@ -86,10 +86,13 @@
     "studio_title": "VOCE | HbA1c: What Your Blood Test Actually Measures",
     "studio_upload": "COMPLETE",
     "studio_processing": "FINISHED",
-    "studio_visibility": "private",
+    "studio_visibility": "public",
     "studio_error": "Browser transport closed during educational subtype setting; subsequent browser helper failed to start: No such file or directory (os error 2).",
     "studio_step": "Details saved; title, description, sources, hashtags, tags, AI use Yes, made for kids No, paid promotion No, category Education confirmed; public visibility not set.",
-    "studio_draft_url": "https://studio.youtube.com/video/ogxErfhJmnQ/edit"
+    "studio_draft_url": "https://studio.youtube.com/video/ogxErfhJmnQ/edit",
+    "verified_local_date": "2026-12-23",
+    "verification_evidence": "YouTube Studio video details: Public, video link https://youtube.com/shorts/ogxErfhJmnQ, notices —; user previously supplied public screenshot.",
+    "method": "YouTube Studio"
   },
   "cost_additional_eur": 0,
   "brand": {
