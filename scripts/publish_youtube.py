@@ -90,15 +90,28 @@ def request(url, method="GET", data=None, headers=None):
         with urlopen(Request(url, data=data, headers=headers or {}, method=method), timeout=90) as r:
             return r.status, dict(r.headers), r.read()
     except HTTPError as e:
-        # Never print response bodies, token URLs or secret values.
-        raise GateError("HTTP " + str(e.code) + " from " + urlsplit(url).hostname) from None
+        # Never print response bodies, token URLs or secret values. Only permit known OAuth error codes.
+        hint = ""
+        if url == TOKEN:
+            try:
+                code = json.loads(e.read(8192)).get("error")
+                if code in {"invalid_client", "invalid_grant", "unauthorized_client", "invalid_request", "unsupported_grant_type", "invalid_scope", "access_denied"}:
+                    hint = " (" + code + ")"
+            except (ValueError, OSError, AttributeError, TypeError):
+                pass
+        raise GateError("HTTP " + str(e.code) + " from " + urlsplit(url).hostname + hint) from None
     except (URLError, TimeoutError, OSError):
         raise GateError("Network failure contacting " + urlsplit(url).hostname) from None
 
 def oauth():
     names = ["YOUTUBE_CLIENT_ID","YOUTUBE_CLIENT_SECRET","YOUTUBE_REFRESH_TOKEN"]
     values = [os.environ.get(n,"") for n in names]
-    need(all(values), "Missing one or more GitHub OAuth secrets")
+    labels = ["client ID", "client secret", "refresh token"]
+    for label, value in zip(labels, values):
+        need(bool(value), "Missing OAuth " + label)
+        need(value not in names and value.casefold().strip() not in {"client id","client secret","refresh token","refresh_token","secret","value","your client id","your client secret","your refresh token"}, "OAuth " + label + " contains a placeholder instead of the Google value")
+        need(value == value.strip() and not any(c.isspace() for c in value), "OAuth " + label + " contains extra whitespace")
+    need(values[0].endswith(".apps.googleusercontent.com") and len(values[0]) > len(".apps.googleusercontent.com"), "OAuth client ID is not a Google OAuth client ID (expected .apps.googleusercontent.com)")
     _, _, raw = request(TOKEN, "POST", urlencode(dict(client_id=values[0], client_secret=values[1], refresh_token=values[2], grant_type="refresh_token")).encode(), {"Content-Type":"application/x-www-form-urlencoded"})
     token = json.loads(raw).get("access_token")
     need(bool(token), "OAuth token response incomplete")
