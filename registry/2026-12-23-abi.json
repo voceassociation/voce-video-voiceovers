@@ -43,7 +43,7 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "OAuth diagnostic found placeholder in GitHub client ID. TinyFish created dedicated Web OAuth client with correct redirect URI and scopes; Google required MFA before authorization. No refresh token obtained or GitHub credential update completed; no upload submitted.",
+    "blocker": "OAuth consent and refresh token exchange succeeded via VOCE Google account; repository secret updates reported complete. Live API preflight pending. No upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -110,12 +110,14 @@
         "checked_date": "2026-12-24"
       },
       "oauth_repair": {
-        "status": "HOLD_MFA",
+        "status": "SECRETS_SAVED_PREFLIGHT_PENDING",
         "client_name": "VOCE YouTube Publishing GitHub",
         "redirect_uri": "https://developers.google.com/oauthplayground",
-        "evidence": "https://agent.tinyfish.ai/runs/5bbe28f7-53c5-47e6-945e-3e8cb6d6041b",
-        "refresh_token_obtained": false,
-        "repo_secrets_updated": false
+        "evidence": "https://agent.tinyfish.ai/runs/3997cf71-329f-47a8-a250-b557b2ca3c57",
+        "refresh_token_obtained": true,
+        "repo_secrets_updated": true,
+        "oauth_app_mode": "Testing",
+        "old_client_secrets_kept_enabled": true
       }
     }
   },
