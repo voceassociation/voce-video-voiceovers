@@ -43,7 +43,7 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "Project/API and least-privilege OAuth consent configured; manual client creation, secure GitHub secrets and authenticated preflight pending. No upload submitted.",
+    "blocker": "GitHub Actions OAuth preflight blocked: missing client-secret and refresh-token inputs. Client-ID input nonempty but validity untested. No YouTube request/upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -98,7 +98,17 @@
         "evidence": "https://agent.tinyfish.ai/runs/24fad3d6-0dc7-4401-843e-5a14fc4e52ce",
         "client_created": false,
         "github_secrets_verified": false,
-        "production_token_expiry_note": "Testing authorizations and refresh tokens expire after 7 days; durable operation requires owner-approved compliant production configuration and refreshed authorization."
+        "production_token_expiry_note": "Testing authorizations and refresh tokens expire after 7 days; durable operation requires owner-approved compliant production configuration and refreshed authorization.",
+        "client_created_owner_reported": true,
+        "github_secrets_owner_reported": true
+      },
+      "preflight": {
+        "status": "HOLD_MISSING_OAUTH_SECRETS",
+        "run_id": 51683319546,
+        "job_id": 159764001879,
+        "checked_date": "2026-12-24",
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51683319546",
+        "evidence": "Registry gates PASS; OAuth inputs incomplete. Client ID input masked/nonempty, other two inputs empty. No credential values recorded."
       }
     }
   },
