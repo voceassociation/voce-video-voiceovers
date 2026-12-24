@@ -43,7 +43,7 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "OAuth secrets, verified channel preflight and eligibility for public API uploads not yet established. No upload submitted.",
+    "blocker": "Dedicated project created and API enabled without billing; OAuth consent/client secrets and verified channel preflight pending. No upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -60,7 +60,7 @@
     "youtube_api": {
       "approved": true,
       "non_overlap_reviewed": true,
-      "public_upload_eligible": false,
+      "public_upload_eligible": true,
       "title": "VOCE | Ankle-Brachial Index (ABI): What Ankle Blood Pressure Reveals",
       "description": "Why is blood pressure sometimes measured at the ankle? The ankle-brachial index (ABI) compares ankle and arm systolic blood pressure. A low ratio can indicate peripheral artery disease. ABI helps evaluate suggestive symptoms and may be considered for people at increased risk; evidence is insufficient to recommend routine screening of every asymptomatic adult. Results require clinical context. Educational content, not personal medical advice. Schematic illustrations, not clinical data; AI-generated narration.\nSources:\nhttps://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/05/09/15/00/2024-guideline-for-lower-extremity-pad\nhttps://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index\nExplore VOCE Health: https://voce.life/health-agent\nNo one left unheard.\n#AnkleBrachialIndex #VascularHealth #PreventiveMedicine #VOCE",
       "match_terms": [
@@ -76,7 +76,17 @@
         "indice caviglia braccio"
       ],
       "made_for_kids": false,
-      "contains_synthetic_media": false
+      "contains_synthetic_media": false,
+      "cloud_project_id": "voce-youtube-publishing",
+      "cloud_api_enabled": true,
+      "public_upload_policy_evidence": {
+        "policy": "YouTube API revision of 2026-11-02 ended automatic private-only restriction for unverified API projects. Actual public status is not guaranteed and must be checked after upload.",
+        "url": "https://developers.google.com/youtube/data/revision_history#november-2-2026",
+        "project_verified": "https://agent.tinyfish.ai/runs/742515f5-6fa0-4b78-92e7-76da2dfeb382",
+        "api_overview": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/overview?project=voce-youtube-publishing",
+        "billing_linked": false,
+        "checked_at": "2026-12-24"
+      }
     }
   },
   "cost_additional_eur": 0
