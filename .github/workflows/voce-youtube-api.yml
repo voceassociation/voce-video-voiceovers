@@ -1,0 +1,87 @@
+name: VOCE YouTube official API
+on:
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: Approved registry path
+        required: true
+        default: registry/2026-12-23-abi.json
+        type: string
+      mode:
+        type: choice
+        description: Preflight reads only; publish submits exactly one approved release.
+        options: [preflight, publish]
+        default: preflight
+  push:
+    branches: [main]
+    paths:
+      - scripts/publish_youtube.py
+      - scripts/resolve_youtube_request.py
+      - tests/test_publish_youtube.py
+      - .github/workflows/voce-youtube-api.yml
+      - publication-requests/*.json
+permissions:
+  contents: read
+concurrency:
+  group: voce-youtube-official-api
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_publish_youtube.py -v
+  request:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.resolve.outputs.run }}
+      registry: ${{ steps.resolve.outputs.registry }}
+      mode: ${{ steps.resolve.outputs.mode }}
+      registry_sha256: ${{ steps.resolve.outputs.registry_sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: resolve
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python -m scripts.resolve_youtube_request
+  api:
+    needs: [tests, request]
+    if: github.repository == 'voceassociation/voce-video-voiceovers' && github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || needs.request.outputs.run == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check registry before accessing secrets
+        env:
+          REGISTRY: ${{ inputs.registry || needs.request.outputs.registry }}
+          EXPECTED_REGISTRY_SHA256: ${{ needs.request.outputs.registry_sha256 }}
+        run: python scripts/publish_youtube.py --registry "$REGISTRY" --mode validate
+      - name: Preflight or publish official YouTube API
+        env:
+          REGISTRY: ${{ inputs.registry || needs.request.outputs.registry }}
+          MODE: ${{ inputs.mode || needs.request.outputs.mode }}
+          EXPECTED_REGISTRY_SHA256: ${{ needs.request.outputs.registry_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          command -v ffprobe >/dev/null || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          python scripts/publish_youtube.py --registry "$REGISTRY" --mode "$MODE"
