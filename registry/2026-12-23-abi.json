@@ -39,11 +39,11 @@
   "health_link": "https://voce.life/health-agent",
   "publication": {
     "status": "PENDING",
-    "method": "YouTube Studio exclusively",
+    "method": "YouTube Data API v3 (owner-approved commissioning)",
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "Direct Studio session verified authenticated to Voce Association UCBHc3V7TD9afe2uYwehgHNw. Two browser transport failures previously; later TinyFish reached Select files but native OS picker unsupported, stopped without upload. No draft or public ID. Recheck before any retry; do not attempt unsupported file-picker workarounds.",
+    "blocker": "OAuth secrets, verified channel preflight and eligibility for public API uploads not yet established. No upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -56,6 +56,27 @@
       "prepaid_credit_balance_before_usd": 4.289348,
       "balance_after_usd_reported": 3.83,
       "topup_usd": 0
+    },
+    "youtube_api": {
+      "approved": true,
+      "non_overlap_reviewed": true,
+      "public_upload_eligible": false,
+      "title": "VOCE | Ankle-Brachial Index (ABI): What Ankle Blood Pressure Reveals",
+      "description": "Why is blood pressure sometimes measured at the ankle? The ankle-brachial index (ABI) compares ankle and arm systolic blood pressure. A low ratio can indicate peripheral artery disease. ABI helps evaluate suggestive symptoms and may be considered for people at increased risk; evidence is insufficient to recommend routine screening of every asymptomatic adult. Results require clinical context. Educational content, not personal medical advice. Schematic illustrations, not clinical data; AI-generated narration.\nSources:\nhttps://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/05/09/15/00/2024-guideline-for-lower-extremity-pad\nhttps://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index\nExplore VOCE Health: https://voce.life/health-agent\nNo one left unheard.\n#AnkleBrachialIndex #VascularHealth #PreventiveMedicine #VOCE",
+      "match_terms": [
+        "ankle brachial",
+        "ankle blood pressure",
+        "blood pressure at the ankle",
+        "peripheral artery disease",
+        "indice cheville bras",
+        "index cheville bras",
+        "indice de pression systolique",
+        "arteriopathie des membres inferieurs",
+        "arteriopathie peripherique",
+        "indice caviglia braccio"
+      ],
+      "made_for_kids": false,
+      "contains_synthetic_media": false
     }
   },
   "cost_additional_eur": 0
