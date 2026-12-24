@@ -38,12 +38,12 @@
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
-    "status": "PROCESSING",
+    "status": "PUBLISHED",
     "method": "YouTube Data API v3",
-    "youtube_url": null,
+    "youtube_url": "https://www.youtube.com/shorts/21BAz9ZmqRk",
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "Submission may have occurred; do not retry until channel reconciliation",
+    "blocker": null,
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -127,9 +127,14 @@
     },
     "api_video_id": "21BAz9ZmqRk",
     "api_verification": {
-      "checked_at": "2026-12-24T23:38:55.023554+00:00",
-      "id": "21BAz9ZmqRk"
-    }
+      "checked_at": "2026-12-24T23:39:26.264511+00:00",
+      "id": "21BAz9ZmqRk",
+      "privacy": "public",
+      "upload_status": "processed",
+      "processing": "succeeded"
+    },
+    "published_verified_at": "2026-12-24T23:39:26.264534+00:00",
+    "publication_day_utc": "2026-12-24"
   },
   "cost_additional_eur": 0
 }
