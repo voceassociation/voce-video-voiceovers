@@ -266,7 +266,7 @@ def main():
         return
     need(not collisions,"Potential overlapping topic; no upload")
     need(p.get("status")=="PENDING","Previous submission state overrides upload; reconcile first")
-    need(cfg.get("public_upload_eligible") is True,"Google API project must be eligible for public uploads (audit if required)")
+    need(cfg.get("public_upload_eligible") is True,"Google API project ownership and current public-upload policy eligibility must be verified")
     today=datetime.now(UTC).date().isoformat()
     for other_path in sorted(Path("registry").glob("*.json")):
         if other_path==path: continue
