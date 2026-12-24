@@ -43,7 +43,7 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "Dedicated project created and API enabled without billing; OAuth consent/client secrets and verified channel preflight pending. No upload submitted.",
+    "blocker": "Project/API and least-privilege OAuth consent configured; manual client creation, secure GitHub secrets and authenticated preflight pending. No upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -86,6 +86,19 @@
         "api_overview": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/overview?project=voce-youtube-publishing",
         "billing_linked": false,
         "checked_at": "2026-12-24"
+      },
+      "oauth_consent": {
+        "status": "TESTING",
+        "audience": "External",
+        "test_user_count": 1,
+        "scopes": [
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.upload"
+        ],
+        "evidence": "https://agent.tinyfish.ai/runs/24fad3d6-0dc7-4401-843e-5a14fc4e52ce",
+        "client_created": false,
+        "github_secrets_verified": false,
+        "production_token_expiry_note": "Testing authorizations and refresh tokens expire after 7 days; durable operation requires owner-approved compliant production configuration and refreshed authorization."
       }
     }
   },
