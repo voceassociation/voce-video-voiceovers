@@ -9,7 +9,7 @@
     "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index"
   ],
   "history": {
-    "studio": "662 Shorts; description filters ankle and artériopath no matches; cheville returned Northland wound-healing trial and ankle movement physiology, different angles. Nine GitHub releases reviewed. Further semantic review before publication. On 2026-12-24: descriptions peripheral artery and brachial, titles brachial, artériopath and ankle: zero results; both long-form uploads reviewed (Syrebo, GeneMind). Liquid Biopsy public EpALeshdBZI and K9MXKK0jkbw; Clinical AI title filter no matches. No ABI draft in latest Shorts/Videos after upload transport interruption. Previous releases and all three registry entries reviewed for subject overlap.",
+    "studio": "662 Shorts; description filters ankle and artériopath no matches; cheville returned Northland wound-healing trial and ankle movement physiology, different angles. Nine GitHub releases reviewed. Further semantic review before publication. On 2026-12-24: descriptions peripheral artery and brachial, titles brachial, artériopath and ankle: zero results; both long-form uploads reviewed (Syrebo, GeneMind). Liquid Biopsy public EpALeshdBZI and K9MXKK0jkbw; Clinical AI title filter no matches. No ABI draft in latest Shorts/Videos after upload transport interruption. Previous releases and all three registry entries reviewed for subject overlap. 2026-12-24 later TinyFish authenticated direct Studio check: Shorts title ABI and description ABI zero matches; two long-form videos both unrelated; no ABI draft, private, scheduled or public result.",
     "excluded_today": "Lp(a), exact French semantic duplicate."
   },
   "asset": {
@@ -43,7 +43,20 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "Browser transport disconnected during Studio file chooser upload. Session restored, no ABI item seen in latest Shorts and Videos. MP4 release verified; download again before next upload, recheck draft first."
+    "blocker": "Direct Studio session verified authenticated to Voce Association UCBHc3V7TD9afe2uYwehgHNw. Two browser transport failures previously; later TinyFish reached Select files but native OS picker unsupported, stopped without upload. No draft or public ID. Recheck before any retry; do not attempt unsupported file-picker workarounds.",
+    "last_attempt_evidence": {
+      "date": "2026-12-24",
+      "method": "YouTube Studio via TinyFish browser, at user's explicit request",
+      "run_url": "https://agent.tinyfish.ai/runs/f342893a-afd1-4303-98fa-d46d2a11196d",
+      "steps": 29,
+      "result": "BLOCKED_FILE_PICKER",
+      "channel_verified": true,
+      "asset_verified": true,
+      "youtube_id": null,
+      "prepaid_credit_balance_before_usd": 4.289348,
+      "balance_after_usd_reported": 3.83,
+      "topup_usd": 0
+    }
   },
   "cost_additional_eur": 0
 }
