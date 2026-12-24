@@ -96,21 +96,22 @@
           "https://www.googleapis.com/auth/youtube.upload"
         ],
         "evidence": "https://agent.tinyfish.ai/runs/24fad3d6-0dc7-4401-843e-5a14fc4e52ce",
-        "client_created": false,
-        "github_secrets_verified": false,
+        "client_created": true,
+        "github_secrets_verified": true,
         "production_token_expiry_note": "Testing authorizations and refresh tokens expire after 7 days; durable operation requires owner-approved compliant production configuration and refreshed authorization.",
         "client_created_owner_reported": true,
         "github_secrets_owner_reported": true
       },
       "preflight": {
-        "status": "HOLD_OAUTH_CLIENT_ID_PLACEHOLDER",
-        "run_id": 51685221116,
-        "job_id": 159770238551,
-        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51685221116",
-        "checked_date": "2026-12-24"
+        "status": "PASS",
+        "run_id": 51687373233,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51687373233",
+        "uploads_reviewed": 1838,
+        "exact_matches": 0,
+        "semantic_matches": 0
       },
       "oauth_repair": {
-        "status": "SECRETS_SAVED_PREFLIGHT_PENDING",
+        "status": "AUTHENTICATED_VERIFIED",
         "client_name": "VOCE YouTube Publishing GitHub",
         "redirect_uri": "https://developers.google.com/oauthplayground",
         "evidence": "https://agent.tinyfish.ai/runs/3997cf71-329f-47a8-a250-b557b2ca3c57",
@@ -131,7 +132,9 @@
       "id": "21BAz9ZmqRk",
       "privacy": "public",
       "upload_status": "processed",
-      "processing": "succeeded"
+      "processing": "succeeded",
+      "workflow_run_id": 51687594736,
+      "workflow_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51687594736"
     },
     "published_verified_at": "2026-12-24T23:39:26.264534+00:00",
     "publication_day_utc": "2026-12-24"
