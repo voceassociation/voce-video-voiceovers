@@ -43,7 +43,7 @@
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
     "last_attempt": "2026-12-24",
-    "blocker": "GitHub Actions OAuth preflight blocked: missing client-secret and refresh-token inputs. Client-ID input nonempty but validity untested. No YouTube request/upload submitted.",
+    "blocker": "OAuth diagnostic found placeholder in GitHub client ID. TinyFish created dedicated Web OAuth client with correct redirect URI and scopes; Google required MFA before authorization. No refresh token obtained or GitHub credential update completed; no upload submitted.",
     "last_attempt_evidence": {
       "date": "2026-12-24",
       "method": "YouTube Studio via TinyFish browser, at user's explicit request",
@@ -103,12 +103,19 @@
         "github_secrets_owner_reported": true
       },
       "preflight": {
-        "status": "HOLD_MISSING_OAUTH_SECRETS",
-        "run_id": 51683319546,
-        "job_id": 159764001879,
-        "checked_date": "2026-12-24",
-        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51683319546",
-        "evidence": "Registry gates PASS; OAuth inputs incomplete. Client ID input masked/nonempty, other two inputs empty. No credential values recorded."
+        "status": "HOLD_OAUTH_CLIENT_ID_PLACEHOLDER",
+        "run_id": 51685221116,
+        "job_id": 159770238551,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51685221116",
+        "checked_date": "2026-12-24"
+      },
+      "oauth_repair": {
+        "status": "HOLD_MFA",
+        "client_name": "VOCE YouTube Publishing GitHub",
+        "redirect_uri": "https://developers.google.com/oauthplayground",
+        "evidence": "https://agent.tinyfish.ai/runs/5bbe28f7-53c5-47e6-945e-3e8cb6d6041b",
+        "refresh_token_obtained": false,
+        "repo_secrets_updated": false
       }
     }
   },
