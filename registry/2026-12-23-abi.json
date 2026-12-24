@@ -38,7 +38,7 @@
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
-    "status": "SUBMISSION_STARTED",
+    "status": "PROCESSING",
     "method": "YouTube Data API v3",
     "youtube_url": null,
     "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
@@ -124,6 +124,11 @@
       "started_at": "2026-12-24T23:38:51.247984+00:00",
       "run_id": "51687594736",
       "asset_sha256": "cf9111d16bad7ad342e78b4db49f5b4aabd72f52898d8c7e1542e3f5f161e8c0"
+    },
+    "api_video_id": "21BAz9ZmqRk",
+    "api_verification": {
+      "checked_at": "2026-12-24T23:38:55.023554+00:00",
+      "id": "21BAz9ZmqRk"
     }
   },
   "cost_additional_eur": 0
