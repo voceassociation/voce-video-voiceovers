@@ -21,7 +21,11 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg espeak-ng
-          pip install "kokoro>=0.9.4" soundfile numpy pillow cairosvg
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install "kokoro==0.9.4" "misaki[en]==0.9.4" "spacy==3.8.7" "transformers==4.51.3" "numpy==2.2.6" "soundfile==0.13.1" "pillow==11.2.1" "cairosvg==2.7.1"
+          python -m spacy download en_core_web_sm
+          python -c "import torch, spacy; assert callable(torch.jit.script); spacy.load('en_core_web_sm')"
+          python -m pip check
           curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
           curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
       - name: Render original visual essay
@@ -31,7 +35,7 @@ jobs:
           from PIL import Image, ImageDraw, ImageFont, ImageFilter
           import numpy as np, soundfile as sf, subprocess, math, io, cairosvg, json
           from pathlib import Path
-          p=KPipeline(lang_code='a')
+          p=KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M', trf=False, device='cpu')
           scenes=[["Blood pressure at the ankle","Why might a clinician measure blood pressure at your ankle? The ankle brachial index compares systolic pressure at the ankle with pressure in the arm."],["Two pressures, one ratio","A low ratio can indicate reduced blood flow from peripheral artery disease. The test helps evaluate suggestive symptoms and may be considered for people at increased risk."],["A result needs context","Routine screening of all symptom free adults remains uncertain. Results need clinical context. Explore preventive medicine at [VOCE](/ˈvotʃe/) dot life. No one left unheard."]]
           W,H=720,1280
           fps=25
