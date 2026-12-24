@@ -9,26 +9,41 @@
     "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/peripheral-artery-disease-in-adults-screening-with-the-ankle-brachial-index"
   ],
   "history": {
-    "studio": "662 Shorts; description filters ankle and artériopath no matches; cheville returned Northland wound-healing trial and ankle movement physiology, different angles. Nine GitHub releases reviewed. Further semantic review before publication.",
+    "studio": "662 Shorts; description filters ankle and artériopath no matches; cheville returned Northland wound-healing trial and ankle movement physiology, different angles. Nine GitHub releases reviewed. Further semantic review before publication. On 2026-12-24: descriptions peripheral artery and brachial, titles brachial, artériopath and ankle: zero results; both long-form uploads reviewed (Syrebo, GeneMind). Liquid Biopsy public EpALeshdBZI and K9MXKK0jkbw; Clinical AI title filter no matches. No ABI draft in latest Shorts/Videos after upload transport interruption. Previous releases and all three registry entries reviewed for subject overlap.",
     "excluded_today": "Lp(a), exact French semantic duplicate."
   },
   "asset": {
-    "status": "RENDERING",
+    "status": "RENDERED_VALIDATED",
     "engine": "CPU Python Pillow NumPy / Kokoro af_heart 0.85 / FFmpeg",
     "release_tag": "daily-2026-12-23-abi",
     "filename": "VOCE_ABI_VVIC.mp4",
     "workflow": ".github/workflows/voce-daily-2026-12-23-abi.yml",
-    "commit": "132494238acef73c6cfab7d8c17e7e460d5cb263",
-    "actions_run": 51298221093,
-    "actions_status": "in_progress",
-    "actions_url": null
+    "commit": "dbd5bfb6eb75dcf8e14397cfe3bf28a222342418",
+    "actions_run": 51565612093,
+    "actions_status": "success",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51565612093",
+    "release_url": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-23-abi",
+    "sha256": "cf9111d16bad7ad342e78b4db49f5b4aabd72f52898d8c7e1542e3f5f161e8c0",
+    "qa": {
+      "duration_sec": 36.854333,
+      "resolution": "720x1280",
+      "codecs": "H.264/AAC",
+      "mean_audio_db": -25.7,
+      "peak_audio_db": -5.6,
+      "health_link_http": 200,
+      "decode": "PASS",
+      "visual_review": "3 scenes inspected; wordmark and safe margins pass",
+      "audio_listening": "not available; signal and synthesis source verified"
+    }
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
     "status": "PENDING",
     "method": "YouTube Studio exclusively",
     "youtube_url": null,
-    "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required"
+    "gate": "Full non-overlap, successful CI, audio/visual verification, site wordmark and public confirmation required",
+    "last_attempt": "2026-12-24",
+    "blocker": "Browser transport disconnected during Studio file chooser upload. Session restored, no ABI item seen in latest Shorts and Videos. MP4 release verified; download again before next upload, recheck draft first."
   },
   "cost_additional_eur": 0
 }
