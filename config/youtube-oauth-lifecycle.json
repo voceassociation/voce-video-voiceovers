@@ -1,0 +1,10 @@
+{
+  "mode": "TESTING",
+  "project": "voce-youtube-publishing",
+  "issued_date_utc": "2026-12-24",
+  "renew_before_utc": "2026-12-30T00:00:00+00:00",
+  "expected_testing_limit_date_utc": "2026-12-31",
+  "last_publication_id": "21BAz9ZmqRk",
+  "evidence": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51687594736",
+  "note": "Conservative maintenance deadline, not a measured token expiry. Update after confirmed Production status and fresh authorized token. OAuth tokens may still be revoked; do not promise permanent validity. No credentials."
+}
