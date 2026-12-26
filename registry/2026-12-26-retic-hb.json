@@ -72,11 +72,11 @@
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
-    "status": "PROCESSING",
-    "youtube_url": null,
+    "status": "PUBLISHED",
+    "youtube_url": "https://www.youtube.com/shorts/SIs1HbOBa_o",
     "method": "YouTube Data API v3",
     "gate": "Validated release, scientific and editorial review, preflight and exact public processed verification required",
-    "blocker": "Submission may have occurred; do not retry until channel reconciliation",
+    "blocker": null,
     "youtube_api": {
       "approved": true,
       "non_overlap_reviewed": true,
@@ -140,9 +140,14 @@
     },
     "api_video_id": "SIs1HbOBa_o",
     "api_verification": {
-      "checked_at": "2026-12-26T10:01:22.923761+00:00",
-      "id": "SIs1HbOBa_o"
-    }
+      "checked_at": "2026-12-26T10:01:54.240259+00:00",
+      "id": "SIs1HbOBa_o",
+      "privacy": "public",
+      "upload_status": "processed",
+      "processing": "succeeded"
+    },
+    "published_verified_at": "2026-12-26T10:01:54.240278+00:00",
+    "publication_day_utc": "2026-12-26"
   },
   "cost_additional_eur": 0
 }
