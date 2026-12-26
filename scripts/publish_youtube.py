@@ -42,6 +42,41 @@ def norm(s):
     plain = "".join(c for c in unicodedata.normalize("NFKD", s.casefold()) if not unicodedata.combining(c))
     return " ".join(re.findall(r"\w+", plain))
 
+SERIES = frozenset({"health", "quantum-sdk", "mcp"})
+UNRESOLVED = {"SUBMISSION_STARTED", "PROCESSING", "API_REVIEW_REQUIRED"}
+
+def publication_series(entry):
+    # Existing records predate the series field and are the historical Health series.
+    series = entry.get("series", "health")
+    need(isinstance(series, str) and series in SERIES, "Unknown VOCE editorial series")
+    return series
+
+def canonical_resource(entry):
+    link = entry.get("resource_link", entry.get("health_link", ""))
+    need(isinstance(link, str), "Canonical resource link missing")
+    u = urlsplit(link)
+    need(u.scheme == "https" and u.netloc == "voce.life" and u.path.startswith("/"), "Canonical VOCE link not verified")
+    qa = entry.get("asset", {}).get("qa", {})
+    need(qa.get("resource_link_http", qa.get("health_link_http")) == 200, "Canonical link not verified")
+    return link
+
+def daily_slot_guard(path, entry, today, registry_paths=None):
+    """One submission per UTC day per approved series; unresolved attempts block all series."""
+    series = publication_series(entry)
+    digest = entry.get("asset", {}).get("sha256")
+    registry_paths = sorted(Path("registry").glob("*.json")) if registry_paths is None else registry_paths
+    for other_path in registry_paths:
+        if other_path == path:
+            continue
+        other_entry = json.loads(other_path.read_text())
+        other = other_entry.get("publication", {})
+        other_series = publication_series(other_entry)
+        need(other.get("status") not in UNRESOLVED, "Unresolved prior API publication; reconcile first")
+        if other.get("publication_day_utc") == today:
+            need(other_series != series, "Daily VOCE publication already recorded for series " + series)
+        if digest and other.get("status") == "PUBLISHED":
+            need(other_entry.get("asset", {}).get("sha256") != digest, "Exact asset already published in another registry")
+
 def load_entry(path):
     need(bool(REGISTRY.fullmatch(str(path))), "Unsafe registry path")
     value = json.loads(path.read_text())
@@ -51,9 +86,10 @@ def validate(path, entry):
     asset, pub = entry.get("asset", {}), entry.get("publication", {})
     cfg = pub.get("youtube_api", {})
     need(entry.get("language") == "en", "Only English approved Shorts")
+    publication_series(entry)
     need(asset.get("status") == "RENDERED_VALIDATED" and asset.get("actions_status") == "success", "Render not validated")
     need(asset.get("qa", {}).get("decode") == "PASS" and 30 <= asset["qa"].get("duration_sec", 0) <= 45, "Missing validated decode/duration")
-    need(asset["qa"].get("health_link_http") == 200 and entry.get("health_link", "").startswith("https://voce.life/"), "Canonical link not verified")
+    link = canonical_resource(entry)
     need(pub.get("status") in {"PENDING", "PUBLISHED", "SUBMISSION_STARTED", "PROCESSING", "API_REVIEW_REQUIRED"}, "Registry status not eligible")
     need(cfg.get("approved") is True and cfg.get("non_overlap_reviewed") is True, "Explicit editorial and overlap gates required")
     need(bool(TAG.fullmatch(asset.get("release_tag",""))) and bool(SAFE_NAME.fullmatch(asset.get("filename",""))) and asset["filename"].lower().endswith(".mp4"), "Unsafe release reference")
@@ -64,7 +100,7 @@ def validate(path, entry):
     need(cfg.get("made_for_kids") is False, "Audience not approved")
     need(isinstance(cfg.get("contains_synthetic_media"), bool), "Synthetic-content decision required")
     need(entry.get("sources") and all(s in cfg["description"] for s in entry["sources"]), "Source links missing")
-    need(entry["health_link"] in cfg["description"], "Canonical health link missing")
+    need(link in cfg["description"], "Canonical VOCE resource link missing")
     return cfg
 
 def marker(entry):
@@ -281,11 +317,9 @@ def main():
     need(p.get("status")=="PENDING","Previous submission state overrides upload; reconcile first")
     need(cfg.get("public_upload_eligible") is True,"Google API project ownership and current public-upload policy eligibility must be verified")
     today=datetime.now(UTC).date().isoformat()
-    for other_path in sorted(Path("registry").glob("*.json")):
-        if other_path==path: continue
-        other=json.loads(other_path.read_text()).get("publication",{})
-        need(other.get("publication_day_utc")!=today,"Daily VOCE API publication already recorded")
-        need(other.get("status") not in {"SUBMISSION_STARTED","PROCESSING","API_REVIEW_REQUIRED"},"Unresolved prior API publication; reconcile first")
+    daily_slot_guard(path,entry,today)
+    entry["series"]=publication_series(entry)
+    print("Approved daily series:",entry["series"])
     asset=entry["asset"]
     with tempfile.TemporaryDirectory() as d:
         subprocess.run(["gh","release","download",asset["release_tag"],"--repo",REPO,"--pattern",asset["filename"],"--dir",d],check=True,capture_output=True)

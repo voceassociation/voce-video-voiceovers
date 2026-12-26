@@ -53,4 +53,62 @@ class RequestGates(unittest.TestCase):
         with self.assertRaises(p.GateError):
             resolve([("A","publication-requests/2026-12-24-abi.json"),("A","publication-requests/2026-12-24-abi2.json")])
 
+class DailySeriesGates(unittest.TestCase):
+    def record(self, root, name, series=None, date="2026-12-26", status="PUBLISHED", digest="a"*64):
+        path=root/(name+".json")
+        e={"asset":{"sha256":digest},"publication":{"status":status,"publication_day_utc":date}}
+        if series is not None: e["series"]=series
+        path.write_text(json.dumps(e))
+        return path
+
+    def test_legacy_health_blocks_health_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            existing=self.record(root,"health")
+            with self.assertRaises(p.GateError):
+                p.daily_slot_guard(root/"new.json",{"asset":{"sha256":"b"*64}},"2026-12-26",[existing])
+            for series in ("quantum-sdk","mcp"):
+                p.daily_slot_guard(root/"new.json",{"series":series,"asset":{"sha256":"b"*64}},"2026-12-26",[existing])
+
+    def test_each_series_only_once(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            records=[self.record(root,s,s,digest=str(i)*64) for i,s in enumerate(("health","quantum-sdk","mcp"),1)]
+            for series in ("health","quantum-sdk","mcp"):
+                with self.assertRaises(p.GateError):
+                    p.daily_slot_guard(root/"new.json",{"series":series,"asset":{"sha256":"b"*64}},"2026-12-26",records)
+            p.daily_slot_guard(root/"new.json",{"series":"mcp","asset":{"sha256":"b"*64}},"2026-12-27",records)
+
+    def test_unknown_series_rejected(self):
+        for s in ("sports","",None,[],1):
+            with self.assertRaises(p.GateError): p.publication_series({"series":s})
+
+    def test_unresolved_prior_blocks_all_series(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            for status in p.UNRESOLVED:
+                existing=self.record(root,"prior","quantum-sdk",date="2026-12-25",status=status)
+                for series in ("health","quantum-sdk","mcp"):
+                    with self.assertRaises(p.GateError):
+                        p.daily_slot_guard(root/"new.json",{"series":series},"2026-12-26",[existing])
+
+    def test_no_reuse_of_published_asset_across_series_or_days(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            existing=self.record(root,"prior","quantum-sdk",date="2026-12-25")
+            with self.assertRaises(p.GateError):
+                p.daily_slot_guard(root/"new.json",{"series":"mcp","asset":{"sha256":"a"*64}},"2026-12-26",[existing])
+
+    def test_new_technology_resource_and_legacy_health_link(self):
+        e=Gates().entry()
+        self.assertEqual(p.canonical_resource(e),"https://voce.life/health-agent")
+        e["series"]="quantum-sdk"
+        e["resource_link"]="https://voce.life/quantique"
+        e["asset"]["qa"]["resource_link_http"]=200
+        e["publication"]["youtube_api"]["description"]+=" https://voce.life/quantique"
+        self.assertTrue(Gates().cfg(e)["approved"])
+        for invalid in ("https://voce.life.evil.invalid/quantique","http://voce.life/quantique","https://voce.life@evil.invalid/quantique"):
+            e["resource_link"]=invalid
+            with self.assertRaises(p.GateError): p.canonical_resource(e)
+
 if __name__=="__main__": unittest.main()
