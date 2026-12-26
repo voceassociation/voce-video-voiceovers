@@ -131,6 +131,14 @@
         "status": "PASS",
         "source": "British Society of Gastroenterology adult iron deficiency guideline, and KDIGO iron diagnostic educational material; result is supportive, not diagnostic and not a treatment recommendation",
         "ai_narration_disclosed": true
+      },
+      "preflight": {
+        "status": "PASS",
+        "run_id": 51931483257,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51931483257",
+        "uploads_reviewed": 1843,
+        "exact_matches": 0,
+        "semantic_matches": 0
       }
     },
     "api_attempt": {
@@ -144,7 +152,9 @@
       "id": "SIs1HbOBa_o",
       "privacy": "public",
       "upload_status": "processed",
-      "processing": "succeeded"
+      "processing": "succeeded",
+      "workflow_run_id": 51931662565,
+      "workflow_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51931662565"
     },
     "published_verified_at": "2026-12-26T10:01:54.240278+00:00",
     "publication_day_utc": "2026-12-26"
