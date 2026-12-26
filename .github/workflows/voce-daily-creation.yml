@@ -1,0 +1,151 @@
+name: VOCE automated daily creation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'render-requests/*.json'
+      - 'scripts/render_voce_daily.py'
+      - 'tests/test_render_voce_daily.py'
+      - '.github/workflows/voce-daily-creation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      has_requests: ${{ steps.resolve.outputs.has_requests }}
+      matrix: ${{ steps.resolve.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Unit checks
+        run: python -m unittest discover -s tests -p test_render_voce_daily.py -v
+      - name: Resolve immutable render requests
+        id: resolve
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: python -m scripts.render_voce_daily --resolve
+  create:
+    needs: validate
+    if: needs.validate.outputs.has_requests == 'true'
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.validate.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: voce-render-${{ matrix.series }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install proven free CPU renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install "kokoro==0.9.4" "misaki[en]==0.9.4" "spacy==3.8.7" "transformers==4.51.3" "numpy==2.2.6" "soundfile==0.13.1" "pillow==11.2.1" "cairosvg==2.7.1" "click==8.1.8" "typer==0.15.4"
+          python -m spacy download en_core_web_sm
+          python -m pip check
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
+      - name: Generate narration, animate scenes and validate MP4
+        env:
+          REQUEST: ${{ matrix.file }}
+        run: python -m scripts.render_voce_daily --request "$REQUEST" --out rendered
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: rendered/
+          retention-days: 2
+          if-no-files-found: error
+  release:
+    needs: [validate, create]
+    if: always() && needs.validate.result == 'success' && needs.validate.outputs.has_requests == 'true' && (needs.create.result == 'success' || needs.create.result == 'failure')
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.validate.outputs.matrix) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: rendered
+      - name: Verify manifest and rendered hashes, create immutable release
+        env:
+          REQUEST: ${{ matrix.file }}
+          TAG: ${{ matrix.tag }}
+          FILENAME: ${{ matrix.filename }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from scripts.render_voce_daily import read_manifest,sha,need
+          m,meta=read_manifest(os.environ["REQUEST"])
+          e=json.loads(Path("rendered/render-evidence.json").read_text())
+          need(e["manifest_sha256"]==sha(os.environ["REQUEST"]),"Manifest hash mismatch")
+          need(e["asset_sha256"]==sha(Path("rendered")/meta["filename"]),"Asset hash mismatch")
+          need(e["release_tag"]==meta["tag"]==os.environ["TAG"] and e["filename"]==meta["filename"]==os.environ["FILENAME"],"Release identity mismatch")
+          need(e["qa"]["decode"]=="PASS" and 30<=e["qa"]["duration_sec"]<=45 and e["qa"]["resource_link_http"]==200,"Render gate missing")
+          print("PASS",e["asset_sha256"])
+          PY
+          gh release create "$TAG" \
+            "rendered/$FILENAME" rendered/render-evidence.json rendered/validation.json rendered/audio-check.txt rendered/sha256.txt rendered/preview-*.jpg \
+            --target "$GITHUB_SHA" --title "VOCE | $TAG" --notes "Original manifest-driven educational render. Verify editorial approval, channel-wide non-overlap, preview and audio evidence, and official API preflight before uploading. No YouTube publication performed by this workflow."
+  smoke:
+    needs: validate
+    if: needs.validate.outputs.has_requests == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install proven free CPU renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install "kokoro==0.9.4" "misaki[en]==0.9.4" "spacy==3.8.7" "transformers==4.51.3" "numpy==2.2.6" "soundfile==0.13.1" "pillow==11.2.1" "cairosvg==2.7.1" "click==8.1.8" "typer==0.15.4"
+          python -m spacy download en_core_web_sm
+          python -m pip check
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
+      - name: Render a non-publishable QA fixture
+        run: |
+          mkdir -p render-requests
+          python - <<'PY'
+          import sys,json
+          from pathlib import Path
+          sys.path.insert(0,"tests")
+          from test_render_voce_daily import manifest
+          m=manifest()
+          Path("render-requests/2026-12-27-mcp-tool-discovery.json").write_text(json.dumps(m))
+          PY
+          python -m scripts.render_voce_daily --request render-requests/2026-12-27-mcp-tool-discovery.json --out smoke-render
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voce-renderer-smoke-not-for-publication
+          path: smoke-render/
+          retention-days: 2
+          if-no-files-found: error
