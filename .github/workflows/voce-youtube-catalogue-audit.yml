@@ -1,0 +1,54 @@
+name: VOCE YouTube catalogue audit (read only)
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/voce-youtube-catalogue-audit.yml
+permissions:
+  contents: read
+concurrency:
+  group: voce-youtube-catalogue-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Refresh OAuth and inspect complete available uploads without writing
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          python - <<'PY'
+          import scripts.publish_youtube as p
+          from collections import Counter
+          from datetime import datetime,timezone
+          candidates={
+            "retic-hb":["reticulocyte","reticulocytes","retic hb","reticulocyte hemoglobin","reticulocyte haemoglobin","reticulocyte haemoglobin equivalent","ret he","hemoglobine reticulocytaire","reticulocytes hemoglobine","emoglobina reticolocitaria","reticolociti","retikulozyten","reticulocitos","reticulócitos","iron restricted erythropoiesis","erythropoiese fer","erythropoiesis iron"],
+            "urine-acr":["albumin creatinine ratio","urine albumin","albuminuria","albuminurie","albuminuria","microalbumin","rapport albumine creatinine","albumina creatinina","uacr","albumin kreatinin"],
+            "orthostatic":["orthostatic","orthostatique","orthostatisch","ortostatica","ortostatismo","postural hypotension","standing blood pressure","tension debout","hypotension posturale","pressione in piedi"],
+            "toe-pressure":["toe brachial","toe pressure","toe blood pressure","indice orteil bras","pression orteil","pressione alluce","toe systolic"],
+            "fructosamine":["fructosamine","fructosamina","fruktosamin","glycated albumin","albumine glyquee","albumina glicata","albumina glicada"]
+          }
+          token=p.oauth()
+          items=p.catalog(token,p.channel(token))
+          print("PASS: authenticated exact VOCE channel")
+          print("Catalogue size:",len(items))
+          print("Visibility counts:",dict(Counter(v.get("status",{}).get("privacyStatus","unknown") for v in items)))
+          today="2026-12-26"
+          print("Audit date UTC:",today)
+          print("Public uploads with date 2026-12-26:",sum(v.get("status",{}).get("privacyStatus")=="public" and v.get("snippet",{}).get("publishedAt","").startswith(today) for v in items))
+          for key,terms in candidates.items():
+              matches=0
+              for v in items:
+                  s=v["snippet"]
+                  combined=" "+p.norm(s.get("title","")+" "+s.get("description",""))+" "
+                  matches+=any(" "+p.norm(t)+" " in combined for t in terms)
+              print(f"Candidate {key}: {matches} possible lexical matches")
+          print("PASS: full accessible uploads list inspected; no writes, no private metadata disclosed")
+          PY
