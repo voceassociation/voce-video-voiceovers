@@ -1,0 +1,183 @@
+name: VOCE daily reticulocyte hemoglobin
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/voce-daily-2026-12-26-retic-hb.yml
+permissions:
+  contents: write
+concurrency:
+  group: voce-daily-2026-12-26-retic-hb
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu "torch==2.7.1"
+          python -m pip install "kokoro==0.9.4" "misaki[en]==0.9.4" "spacy==3.8.7" "transformers==4.51.3" "numpy==2.2.6" "soundfile==0.13.1" "pillow==11.2.1" "cairosvg==2.7.1" "click==8.1.8" "typer==0.15.4"
+          python -m spacy download en_core_web_sm
+          python -c "import torch, spacy; assert callable(torch.jit.script); spacy.load('en_core_web_sm')"
+          python -m pip check
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/cormorantgaramond/CormorantGaramond%5Bwght%5D.ttf' -o Cormorant.ttf
+          curl -fL 'https://raw.githubusercontent.com/google/fonts/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf' -o Inter.ttf
+      - name: Render original visual essay
+        run: |
+          python - <<'PY'
+          from kokoro import KPipeline
+          from PIL import Image, ImageDraw, ImageFont, ImageFilter
+          import numpy as np, soundfile as sf, subprocess, math, io, cairosvg, json
+          from pathlib import Path
+          p=KPipeline(lang_code='a', repo_id='hexgrad/Kokoro-82M', trf=False, device='cpu')
+          scenes=[["Young red cells","Young red blood cells can offer a clue to iron availability in the bone marrow. Reticulocytes are recently released red cells."],["An iron availability clue","Measuring their hemoglobin content gives a clue to the iron available during their formation. A low value can support the assessment of iron restricted red cell production."],["A result needs context","Hemoglobin disorders can affect the result. Clinicians interpret this test alongside ferritin, other blood tests and clinical context. Explore preventive medicine at [VOCE](/ˈvotʃe/) dot life. No one left unheard."]]
+          W,H=720,1280
+          fps=25
+          ivory='#EFEAE0'
+          green='#054B36'
+          yy,xx=np.mgrid[0:H,0:W]
+          g=np.exp(-((xx-350)**2/140000+(yy-555)**2/125000))
+          base=Image.fromarray(np.stack([5+19*g,52+39*g,36+27*g],-1).astype('uint8')).convert('RGBA')
+          def font(path,size,weight):
+              f=ImageFont.truetype(path,size)
+              f.set_variation_by_axes([weight if a['name']==b'Weight' else a['default'] for a in f.get_variation_axes()])
+              return f
+          title=font('Cormorant.ttf',53,500)
+          body=font('Inter.ttf',24,400)
+          small=font('Inter.ttf',19,400)
+          brand=font('Cormorant.ttf',100,500)
+          rng=np.random.default_rng(1210)
+          dust=rng.uniform([0,310,0,0],[720,790,1,6.283],(100,4))
+          voices=[]
+          for _,s in scenes:
+              voices.append(np.concatenate([np.asarray(a) for _,_,a in p(s,voice='af_heart',speed=.85)]))
+          raw=sum(len(a) for a in voices)/24000
+          target=min(43,max(32,raw))
+          tempo=raw/target
+          if not .7<=tempo<=1.4: raise RuntimeError('Unexpected narration duration')
+          for i,((heading,s),audio) in enumerate(zip(scenes,voices)):
+              sf.write(f'{i}.wav',audio,24000)
+              subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'{i}.wav','-af',f'atempo={tempo}','-ar','24000',f'{i}-paced.wav'],check=True)
+              audio,rate=sf.read(f'{i}-paced.wav')
+              sec=len(audio)/rate
+              enc=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s','720x1280','-r',str(fps),'-i','-','-i',f'{i}-paced.wav','-c:v','libx264','-preset','fast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-b:a','160k','-shortest',f'{i}.mp4'],stdin=subprocess.PIPE)
+              for frame in range(math.ceil(sec*fps)):
+                  t=frame/fps
+                  im=base.copy()
+                  d=ImageDraw.Draw(im)
+                  for x,y,z,ph in dust:
+                      px=(x+16*t*(z+.25))%720
+                      py=y+8*math.sin(t*.7+ph)
+                      r=1+z*2
+                      c=int(65+z*45)
+                      d.ellipse((px-r,py-r,px+r,py+r),fill=(c,c+35,c+20,255))
+                  # Conceptual cell imagery, no clinical data or measured values.
+                  layer=Image.new('RGBA',(W,H))
+                  ld=ImageDraw.Draw(layer)
+                  def cell(cx,cy,r,young=False,phase=0):
+                      for n in range(16,0,-1):
+                          q=n/16
+                          col=(int(133+65*(1-q)),int(54+43*(1-q)),int(67+35*(1-q)),255)
+                          ld.ellipse((cx-r*q,cy-r*.73*q,cx+r*q,cy+r*.73*q),fill=col)
+                      ld.ellipse((cx-r*.44,cy-r*.24,cx+r*.44,cy+r*.24),fill=(117,52,58,255))
+                      if young:
+                          for k in range(11):
+                              a=k*2.399+phase
+                              rr=r*(.21+.38*((k*7)%11)/10)
+                              x=cx+rr*math.cos(a); y=cy+rr*.72*math.sin(a)
+                              ld.ellipse((x-3.5,y-3.5,x+3.5,y+3.5),fill=(161,180,223,255))
+                  def chip(x,y,w,h,label):
+                      ld.rounded_rectangle((x,y,x+w,y+h),radius=18,fill=(10,66,52,255),outline=(145,176,160,255),width=2)
+                      ld.text((x+18,y+18),label,font=small,fill=ivory)
+                  if i==0:
+                      for k,(x,y,r) in enumerate([(165,452,55),(310,435,52),(464,472,58),(219,587,62),(422,608,67)]):
+                          cell(x+5*math.sin(t*.9+k),y+6*math.cos(t*.6+k),r,k in (1,3),.1*t)
+                      ld.line((258,622,276,675,417,675),fill=(225,209,161,255),width=2)
+                      ld.text((280,680),'RETICULOCYTE',font=small,fill=ivory)
+                  elif i==1:
+                      cell(320,547,112,True,.15*t)
+                      for k in range(14):
+                          a=k*2.399
+                          progress=(t*.46+k*.13)%1
+                          radius=160*(1-progress)+53*progress
+                          x=320+radius*math.cos(a); y=547+radius*.76*math.sin(a)
+                          ld.ellipse((x-6,y-6,x+6,y+6),fill=(238,202,111,255))
+                      ld.text((100,410),'IRON',font=small,fill=ivory)
+                      ld.text((185,695),'HEMOGLOBIN FORMATION',font=small,fill=ivory)
+                  else:
+                      chip(105,408,450,74,'RETICULOCYTE HEMOGLOBIN')
+                      chip(105,515,450,74,'FERRITIN AND BLOOD TESTS')
+                      chip(105,622,450,74,'CLINICAL CONTEXT')
+                      for y in (488,595):
+                          ld.line((330,y,330,y+20),fill=(229,206,153,255),width=3)
+                      ld.ellipse((322,700,338,716),fill=(225,205,149,255))
+                  im=Image.alpha_composite(im,layer.filter(ImageFilter.GaussianBlur(13)))
+                  im=Image.alpha_composite(im,layer)
+                  d=ImageDraw.Draw(im)
+                  # Match the site's four plain capitals, Cormorant 500, .055em tracking.
+                  x=76
+                  for ch in 'VOCE':
+                      d.text((x,150),ch,font=brand,fill=ivory)
+                      x+=d.textlength(ch,font=brand)+5.5
+                  d.text((76,275),'PREVENTIVE MEDICINE  /  BLOOD HEALTH',font=small,fill=ivory)
+                  d.line((76,315,585,315),fill='#92B1A2',width=1)
+                  lines=[['Young red','blood cells'],['A clue to','iron availability'],['A result','needs context']][i]
+                  for j,line in enumerate(lines):
+                      assert d.textlength(line,font=title)<515
+                      d.text((76,735+j*57),line,font=title,fill=ivory)
+                  captions=[['Reticulocytes'],['Reticulocyte hemoglobin'],['Not a diagnosis on its own','Illustrative, not clinical data']][i]
+                  for j,line in enumerate(captions):
+                      assert d.textlength(line,font=body)<515
+                      d.text((76,865+j*31),line,font=body,fill=ivory)
+                  d.text((76,955),'voce.life',font=body,fill=ivory)
+                  d.text((76,990),'No one left unheard',font=small,fill=ivory)
+                  fade=max(0,min(1,t/.3,(sec-t)/.3))
+                  im=Image.blend(Image.new('RGBA',(W,H),green),im,fade)
+                  if frame==int(sec*fps/2): im.convert('RGB').save(f'preview-{i}.jpg',quality=93)
+                  enc.stdin.write(im.convert('RGB').tobytes())
+              enc.stdin.close()
+              if enc.wait()!=0: raise RuntimeError('Encoding failed')
+          Path('concat.txt').write_text(''.join(f"file '{i}.mp4'\n" for i in range(3)))
+          subprocess.run(['ffmpeg','-loglevel','error','-y','-f','concat','-safe','0','-i','concat.txt','-c','copy','-movflags','+faststart','VOCE_Retic_Hb_VVIC.mp4'],check=True)
+          PY
+      - name: Validate duration and audio
+        run: |
+          ffprobe -v error -show_streams -show_format -of json VOCE_Retic_Hb_VVIC.mp4 > validation.json
+          python - <<'PY'
+          import json
+          d=json.load(open('validation.json'))
+          assert 30<=float(d['format']['duration'])<=45
+          assert any(s['codec_name']=='aac' for s in d['streams'])
+          assert any(s.get('width')==720 and s.get('height')==1280 for s in d['streams'])
+          PY
+          ffmpeg -v error -i VOCE_Retic_Hb_VVIC.mp4 -f null -
+          ffmpeg -hide_banner -i VOCE_Retic_Hb_VVIC.mp4 -af volumedetect -vn -f null - 2> audio-check.txt
+          cat audio-check.txt
+          python - <<'PY'
+          import re
+          s=open('audio-check.txt').read()
+          assert float(re.search(r'mean_volume: (-?[0-9.]+) dB',s).group(1))>-45
+          PY
+          curl -fL -sS --max-time 30 -o /dev/null -w '%{http_code}\n' https://voce.life/health-agent > health-link-status.txt
+          cat health-link-status.txt
+          cat validation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: retic-hb-validation
+          path: |
+            preview-*.jpg
+            validation.json
+            audio-check.txt
+            health-link-status.txt
+      - name: Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sha256sum VOCE_Retic_Hb_VVIC.mp4 | tee sha256.txt
+          gh release create daily-2026-12-26-retic-hb VOCE_Retic_Hb_VVIC.mp4 validation.json health-link-status.txt sha256.txt preview-*.jpg --title 'VOCE Reticulocyte Hemoglobin — A Clue to Iron Availability' --notes 'Original educational short; schematic visualizations, not clinical data. Sources: https://gut.bmj.com/content/early/2021/09/15/gutjnl-2021-325210 and https://kdigo.org/wp-content/uploads/2019/06/KDIGO-Anemia-Presentation-IRON-diagnostic-tests_Swinkels.pdf. Kokoro af_heart at 0.85; CPU procedural visualization; FFmpeg H.264/AAC.'
