@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-26",
+  "topic": "Reticulocyte hemoglobin / iron availability",
+  "angle": "Hemoglobin content of recently released red blood cells as a clue to iron availability during formation; interpretation with ferritin, other blood tests and clinical context",
+  "language": "en",
+  "script": "Young red blood cells can offer a clue to iron availability in the bone marrow. Reticulocytes are recently released red cells. Measuring their hemoglobin content gives a clue to the iron available during their formation. A low value can support the assessment of iron restricted red cell production. Hemoglobin disorders can affect the result. Clinicians interpret this test alongside ferritin, other blood tests and clinical context. Explore preventive medicine at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://gut.bmj.com/content/early/2021/09/15/gutjnl-2021-325210",
+    "https://kdigo.org/wp-content/uploads/2019/06/KDIGO-Anemia-Presentation-IRON-diagnostic-tests_Swinkels.pdf"
+  ],
+  "history": {
+    "studio": "Direct channel Studio, 686 Shorts (approx.); description and title filter 'reticuloc' both no matching videos; Videos tab contained only VOCE Syrebo and GeneMind, neither related. The two French Shorts already published on 26 December are distinct from this daily English medical series; ABI was shown as published 25 December in Studio.",
+    "github_releases_reviewed": 10,
+    "github_registry_reviewed": 3,
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 51930705808,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51930705808",
+      "uploads_reviewed": 1843,
+      "reticulocyte_term_matches": 0,
+      "public_uploads_2026_12_26": 2,
+      "visibility_counts": {
+        "public": 1843
+      },
+      "terms_screened": [
+        "reticulocyte",
+        "reticulocytes",
+        "retic hb",
+        "reticulocyte hemoglobin",
+        "reticulocyte haemoglobin",
+        "reticulocyte haemoglobin equivalent",
+        "ret he",
+        "hemoglobine reticulocytaire",
+        "reticulocytes hemoglobine",
+        "emoglobina reticolocitaria",
+        "reticolociti",
+        "retikulozyten",
+        "reticulocitos",
+        "reticulócitos",
+        "iron restricted erythropoiesis",
+        "erythropoiese fer",
+        "erythropoiesis iron"
+      ]
+    },
+    "conclusion": "No overlapping reticulocyte hemoglobin angle found in available authenticated API titles/descriptions (English, French, Italian, German and other terms) or Studio title/description filters. Lexical screening is supplementary to editorial review, not a guarantee of all synonym matches."
+  },
+  "asset": {
+    "status": "RENDERING",
+    "engine": "CPU Python Pillow NumPy / Kokoro af_heart 0.85 / FFmpeg",
+    "release_tag": "daily-2026-12-26-retic-hb",
+    "filename": "VOCE_Retic_Hb_VVIC.mp4",
+    "workflow": ".github/workflows/voce-daily-2026-12-26-retic-hb.yml",
+    "commit": "78f7669cd9f46b360e2cc07bbc9ec1eccb1b2620",
+    "actions_run": 51931083778,
+    "actions_status": "in_progress",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51931083778"
+  },
+  "health_link": "https://voce.life/health-agent",
+  "publication": {
+    "status": "PENDING",
+    "youtube_url": null,
+    "method": "YouTube Data API v3",
+    "gate": "Validated release, scientific and editorial review, preflight and exact public processed verification required",
+    "blocker": "Await render and authenticated preflight",
+    "youtube_api": {
+      "approved": false,
+      "non_overlap_reviewed": true,
+      "public_upload_eligible": true,
+      "title": "VOCE | Reticulocyte Hemoglobin: A Clue to Iron Availability",
+      "description": "Reticulocytes are recently released red blood cells. Their hemoglobin content can help assess recent iron availability for red cell formation. Low values may support an assessment of iron-restricted red cell production, but hemoglobin disorders can affect interpretation. Clinicians consider results with ferritin, other blood tests and the clinical context. Educational content, not personal medical advice. Schematic illustrations, not clinical data; AI-generated narration.\nSources:\nhttps://gut.bmj.com/content/early/2021/09/15/gutjnl-2021-325210\nhttps://kdigo.org/wp-content/uploads/2019/06/KDIGO-Anemia-Presentation-IRON-diagnostic-tests_Swinkels.pdf\nExplore VOCE Health Research Agent: https://voce.life/health-agent\nNo one left unheard.\n#ReticulocyteHemoglobin #IronDeficiency #PreventiveMedicine #VOCE",
+      "match_terms": [
+        "reticulocyte",
+        "reticulocytes",
+        "retic hb",
+        "reticulocyte hemoglobin",
+        "reticulocyte haemoglobin",
+        "reticulocyte haemoglobin equivalent",
+        "ret he",
+        "hemoglobine reticulocytaire",
+        "reticulocytes hemoglobine",
+        "emoglobina reticolocitaria",
+        "reticolociti",
+        "retikulozyten",
+        "reticulocitos",
+        "reticulócitos",
+        "iron restricted erythropoiesis",
+        "erythropoiese fer",
+        "erythropoiesis iron"
+      ],
+      "made_for_kids": false,
+      "contains_synthetic_media": false,
+      "cloud_project_id": "voce-youtube-publishing",
+      "cloud_api_enabled": true,
+      "public_upload_policy_evidence": {
+        "policy": "YouTube API revision of 2026-11-02 ended automatic private-only restriction for unverified API projects. Actual public status is not guaranteed and must be checked after upload.",
+        "url": "https://developers.google.com/youtube/data/revision_history#november-2-2026",
+        "project_verified": "https://agent.tinyfish.ai/runs/742515f5-6fa0-4b78-92e7-76da2dfeb382",
+        "api_overview": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/overview?project=voce-youtube-publishing",
+        "billing_linked": false,
+        "checked_at": "2026-12-24",
+        "prior_actual_public_video": "21BAz9ZmqRk",
+        "prior_run": 51687594736,
+        "authenticated_today_read_only": 51930705808
+      },
+      "oauth_consent": {
+        "status": "TESTING",
+        "audience": "External",
+        "github_secrets_verified": true,
+        "scopes": [
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.upload"
+        ],
+        "maintenance_deadline": "2026-12-30T00:00:00Z"
+      }
+    }
+  },
+  "cost_additional_eur": 0
+}
