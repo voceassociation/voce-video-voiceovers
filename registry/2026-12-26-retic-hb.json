@@ -72,11 +72,11 @@
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
-    "status": "PENDING",
+    "status": "SUBMISSION_STARTED",
     "youtube_url": null,
     "method": "YouTube Data API v3",
     "gate": "Validated release, scientific and editorial review, preflight and exact public processed verification required",
-    "blocker": "Await preflight",
+    "blocker": "Submission may have occurred; do not retry until channel reconciliation",
     "youtube_api": {
       "approved": true,
       "non_overlap_reviewed": true,
@@ -132,6 +132,11 @@
         "source": "British Society of Gastroenterology adult iron deficiency guideline, and KDIGO iron diagnostic educational material; result is supportive, not diagnostic and not a treatment recommendation",
         "ai_narration_disclosed": true
       }
+    },
+    "api_attempt": {
+      "started_at": "2026-12-26T10:01:20.208752+00:00",
+      "run_id": "51931662565",
+      "asset_sha256": "fc4b288ec2fc5292046feea9a96d0575dbf10f211c10dd8fc35b2097a402dc1a"
     }
   },
   "cost_additional_eur": 0
