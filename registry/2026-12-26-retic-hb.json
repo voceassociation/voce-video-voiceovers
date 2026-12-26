@@ -45,15 +45,30 @@
     "conclusion": "No overlapping reticulocyte hemoglobin angle found in available authenticated API titles/descriptions (English, French, Italian, German and other terms) or Studio title/description filters. Lexical screening is supplementary to editorial review, not a guarantee of all synonym matches."
   },
   "asset": {
-    "status": "RENDERING",
+    "status": "RENDERED_VALIDATED",
     "engine": "CPU Python Pillow NumPy / Kokoro af_heart 0.85 / FFmpeg",
     "release_tag": "daily-2026-12-26-retic-hb",
     "filename": "VOCE_Retic_Hb_VVIC.mp4",
     "workflow": ".github/workflows/voce-daily-2026-12-26-retic-hb.yml",
     "commit": "78f7669cd9f46b360e2cc07bbc9ec1eccb1b2620",
     "actions_run": 51931083778,
-    "actions_status": "in_progress",
-    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51931083778"
+    "actions_status": "success",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51931083778",
+    "release_url": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-26-retic-hb",
+    "sha256": "fc4b288ec2fc5292046feea9a96d0575dbf10f211c10dd8fc35b2097a402dc1a",
+    "qa": {
+      "duration_sec": 38.954333,
+      "resolution": "720x1280",
+      "codecs": "H.264/AAC",
+      "mean_audio_db": -25.7,
+      "peak_audio_db": -5.6,
+      "health_link_http": 200,
+      "decode": "PASS",
+      "visual_review": "Three actual preview JPEGs inspected; Cormorant Garamond 500 VOCE four capitals, safe margins, Inter text, #054B36/#EFEAE0 palette and illustrative cells/clinical context; no clinical data",
+      "audio_listening": "Not available; synthesized narration source and audio signal validated",
+      "artifact_id": 17905766911,
+      "release_digest_verified": true
+    }
   },
   "health_link": "https://voce.life/health-agent",
   "publication": {
@@ -61,9 +76,9 @@
     "youtube_url": null,
     "method": "YouTube Data API v3",
     "gate": "Validated release, scientific and editorial review, preflight and exact public processed verification required",
-    "blocker": "Await render and authenticated preflight",
+    "blocker": "Await preflight",
     "youtube_api": {
-      "approved": false,
+      "approved": true,
       "non_overlap_reviewed": true,
       "public_upload_eligible": true,
       "title": "VOCE | Reticulocyte Hemoglobin: A Clue to Iron Availability",
@@ -111,6 +126,11 @@
           "https://www.googleapis.com/auth/youtube.upload"
         ],
         "maintenance_deadline": "2026-12-30T00:00:00Z"
+      },
+      "editorial_review": {
+        "status": "PASS",
+        "source": "British Society of Gastroenterology adult iron deficiency guideline, and KDIGO iron diagnostic educational material; result is supportive, not diagnostic and not a treatment recommendation",
+        "ai_narration_disclosed": true
       }
     }
   },
