@@ -1,0 +1,68 @@
+{
+  "date_utc": "2026-12-27",
+  "status": "PUBLISHED_ALL_THREE",
+  "youtube_channel": "UCBHc3V7TD9afe2uYwehgHNw",
+  "quota_verification": "publication-evidence/2026-12-27-quota-verified.json",
+  "preflight_evidence": "publication-evidence/2026-12-27.json",
+  "episodes": [
+    {
+      "series": "health",
+      "topic": "Cystatin C and kidney filtration estimates",
+      "asset_sha256": "6586940f5d151a8265e5cb1c60ce2c1b3b640faa299f6b4b9417a924c7745c1a",
+      "status": "PUBLISHED",
+      "id": "9tH4QMc77Ns",
+      "url": "https://www.youtube.com/shorts/9tH4QMc77Ns",
+      "run_id": "52113810996",
+      "verification": {
+        "checked_at": "2026-12-27T13:14:57.492637+00:00",
+        "id": "9tH4QMc77Ns",
+        "privacy": "public",
+        "upload_status": "processed",
+        "processing": "succeeded"
+      },
+      "publication_day_utc": "2026-12-27",
+      "duration_sec": 37.129333
+    },
+    {
+      "series": "quantum-sdk",
+      "topic": "Quantum circuit transpilation",
+      "asset_sha256": "b99f62c0cffb24f9109a617d156c7a556f98475f98347431470aea20d24374b1",
+      "status": "PUBLISHED",
+      "id": "h92-v69oZUc",
+      "url": "https://www.youtube.com/shorts/h92-v69oZUc",
+      "run_id": "52114079969",
+      "verification": {
+        "checked_at": "2026-12-27T13:17:16.557022+00:00",
+        "id": "h92-v69oZUc",
+        "privacy": "public",
+        "upload_status": "processed",
+        "processing": "succeeded"
+      },
+      "publication_day_utc": "2026-12-27",
+      "duration_sec": 38.304333
+    },
+    {
+      "series": "mcp",
+      "topic": "MCP progress notifications",
+      "asset_sha256": "59c8409aa77796d13f9f3eeaeac7992803cf62a33c73433edfb1a3f44bfeac44",
+      "status": "PUBLISHED",
+      "id": "ywNtp9Kp_A4",
+      "url": "https://www.youtube.com/shorts/ywNtp9Kp_A4",
+      "run_id": "52114348237",
+      "verification": {
+        "checked_at": "2026-12-27T13:19:02.538868+00:00",
+        "id": "ywNtp9Kp_A4",
+        "privacy": "public",
+        "upload_status": "processed",
+        "processing": "succeeded"
+      },
+      "publication_day_utc": "2026-12-27",
+      "duration_sec": 34.179333
+    }
+  ],
+  "public_count": 3,
+  "tinyfish_prepaid_credit_used_usd": 0.096,
+  "topup_usd": 0,
+  "oauth_lifecycle": "TESTING until verified production rotation; maintenance deadline 2026-12-30 UTC",
+  "notes": "All three serial publication requests succeeded, processed public confirmed by official API. Do not re-upload any. No additional purchase, recharge, billing or quota change."
+}
