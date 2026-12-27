@@ -67,10 +67,10 @@
     }
   },
   "publication": {
-    "status": "PENDING",
+    "status": "SUBMISSION_STARTED",
     "method": "YouTube Data API v3",
     "youtube_url": null,
-    "blocker": "Google Cloud quota page for the dedicated project returned HTTP 403 on 27 Dec. Current exact remaining project quota unavailable; preflight read-only only; no upload until quota verification.",
+    "blocker": "Submission may have occurred; do not retry until channel reconciliation",
     "youtube_api": {
       "approved": true,
       "non_overlap_reviewed": true,
@@ -130,6 +130,11 @@
         "console": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas?project=voce-youtube-publishing",
         "error": "HTTP 403 Unable to access this site. Official default is not actual remaining usage; no new uploads authorized until confirmed."
       }
+    },
+    "api_attempt": {
+      "started_at": "2026-12-27T13:14:22.917866+00:00",
+      "run_id": "52113810996",
+      "asset_sha256": "6586940f5d151a8265e5cb1c60ce2c1b3b640faa299f6b4b9417a924c7745c1a"
     }
   },
   "cost_additional_eur": 0
