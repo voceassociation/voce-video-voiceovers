@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-27",
+  "series": "health",
+  "topic": "Cystatin C and kidney filtration estimates",
+  "angle": "Why two blood markers may improve estimated kidney filtration when creatinine alone is less reliable; a single abnormal result does not establish chronic kidney disease.",
+  "title": "VOCE | Cystatin C: Why Two Kidney Markers Can Help",
+  "resource_link": "https://voce.life/health-agent",
+  "sources": [
+    "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=34",
+    "https://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=36"
+  ],
+  "scenes": [
+    {
+      "heading": "One marker, imperfect estimate",
+      "caption": "Kidney filtration is estimated, not directly measured",
+      "visual": "measurement",
+      "labels": [
+        "CREATININE",
+        "KIDNEY FILTRATION"
+      ],
+      "narration": "Creatinine is commonly used to estimate kidney filtration. But its concentration can also depend on factors such as muscle mass, making some estimates less reliable."
+    },
+    {
+      "heading": "A second blood marker",
+      "caption": "Combining markers can improve estimation",
+      "visual": "comparison",
+      "labels": [
+        "CREATININE",
+        "CYSTATIN C",
+        "ESTIMATE"
+      ],
+      "narration": "Cystatin C offers another way to estimate filtration. Combining both markers can improve accuracy in appropriate clinical circumstances. Neither test is perfect."
+    },
+    {
+      "heading": "Context before conclusions",
+      "caption": "One abnormal value is not a chronic diagnosis",
+      "visual": "flow",
+      "labels": [
+        "ESTIMATE",
+        "REVIEW",
+        "FOLLOW UP"
+      ],
+      "narration": "One abnormal result does not establish chronic kidney disease. Explore preventive health research at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "Creatinine-based estimates of kidney filtration can be affected by factors such as muscle mass. Cystatin C is another blood marker. Combining them can improve estimation in appropriate clinical circumstances. A single abnormal result does not establish chronic kidney disease. Clinicians interpret results and repeat tests when appropriate. Educational content, not personal medical advice.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=34\nhttps://kdigo.org/wp-content/uploads/2024/03/KDIGO-2024-CKD-Guideline.pdf#page=36\nExplore VOCE: https://voce.life/health-agent\nNo one left unheard.\n#CystatinC #KidneyHealth #PreventiveMedicine #VOCE",
+  "match_terms": [
+    "cystatin c",
+    "cystatine c",
+    "cistatina c",
+    "zystatin c",
+    "cystatin",
+    "cystatine"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52095926890,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52095926890",
+      "uploads_reviewed": 1852,
+      "visibility_counts": {
+        "public": 1852
+      },
+      "public_uploads_today": 3,
+      "lexical_matches": 0,
+      "request_commit": "746135a19f5f6ba2a617dd4a5dd7ad09cbed6e54",
+      "candidate": "health-cystatin-c",
+      "terms_screened": [
+        "cystatin c",
+        "cystatine c",
+        "cistatina c",
+        "zystatin c",
+        "cystatin",
+        "cystatine"
+      ]
+    },
+    "studio": "27 Dec: Voce Association long-form list contained exactly two unrelated public videos (GeneMind and Syrebo); latest Shorts included three unrelated French subjects today, and applying combined private/unlisted/has schedule/draft filters returned no matching videos. Authenticated complete available API catalogue titles/descriptions scanned in multiple languages. Prior retic Hb, ABI, HbA1c, Teach-Back, liquid biopsy, and Syrebo/GeneMind verified public; clinical AI oversight terms returned zero (release retained, no reuse).",
+    "github_releases_reviewed": 11,
+    "github_registry_reviewed": 4,
+    "conclusion": "No matching subject or angle found; distinct educational angle; lexical and editorial checks supplement each other, not transcript-complete semantic proof."
+  }
+}

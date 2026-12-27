@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-27",
+  "series": "quantum-sdk",
+  "topic": "Quantum circuit transpilation",
+  "angle": "Compiling the same abstract quantum circuit for a particular hardware target and reporting depth and gate counts, without claiming performance or VOCE hardware execution.",
+  "title": "VOCE Quantum SDK | Why a Circuit Must Fit Its Quantum Hardware",
+  "resource_link": "https://voce.life/quantum",
+  "sources": [
+    "https://quantum.cloud.ibm.com/docs/en/qiskit/transpile",
+    "https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages"
+  ],
+  "scenes": [
+    {
+      "heading": "A circuit is an abstraction",
+      "caption": "Hardware has a specific set of operations",
+      "visual": "circuit",
+      "labels": [
+        "CIRCUIT",
+        "LOGICAL QUBITS"
+      ],
+      "narration": "A quantum circuit may describe interactions that a physical quantum processor cannot perform directly. Each device supports particular gates and connections between its qubits."
+    },
+    {
+      "heading": "Compile for the target",
+      "caption": "Mapping and routing adapt the circuit",
+      "visual": "network",
+      "labels": [
+        "MAPPING",
+        "ROUTING",
+        "GATES"
+      ],
+      "narration": "Transpilation maps logical qubits to hardware, adds routing when necessary and rewrites operations into supported gates. Extra gates can change circuit depth."
+    },
+    {
+      "heading": "Compare reproducibly",
+      "caption": "Compilation alone is not quantum advantage",
+      "visual": "comparison",
+      "labels": [
+        "TARGET",
+        "DEPTH",
+        "GATE COUNT"
+      ],
+      "narration": "Report the target, depth and gate count before comparing results. Explore quantum computing research and SDK resources at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "A quantum circuit is an abstract description. Transpilation adapts it to a target backend, including available gates and physical qubit connectivity. Additional operations may be needed. For comparable experiments, document target, circuit depth and gate count. Compilation alone does not demonstrate quantum advantage or physical QPU execution.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://quantum.cloud.ibm.com/docs/en/qiskit/transpile\nhttps://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages\nExplore VOCE: https://voce.life/quantum\nNo one left unheard.\n#QuantumComputing #Qiskit #Transpilation #QuantumSDK #VOCE",
+  "match_terms": [
+    "transpilation",
+    "transpile",
+    "transpiler",
+    "transpilazione",
+    "circuit mapping",
+    "quantum circuit layout",
+    "compilation quantique",
+    "quantum compiler",
+    "quantum compilation"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52095926890,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52095926890",
+      "uploads_reviewed": 1852,
+      "visibility_counts": {
+        "public": 1852
+      },
+      "public_uploads_today": 3,
+      "lexical_matches": 0,
+      "request_commit": "746135a19f5f6ba2a617dd4a5dd7ad09cbed6e54",
+      "candidate": "quantum-sdk-transpilation",
+      "terms_screened": [
+        "transpilation",
+        "transpile",
+        "transpiler",
+        "transpilazione",
+        "circuit mapping",
+        "quantum circuit layout",
+        "compilation quantique",
+        "quantum compiler",
+        "quantum compilation"
+      ]
+    },
+    "studio": "27 Dec: Voce Association long-form list contained exactly two unrelated public videos (GeneMind and Syrebo); latest Shorts included three unrelated French subjects today, and applying combined private/unlisted/has schedule/draft filters returned no matching videos. Authenticated complete available API catalogue titles/descriptions scanned in multiple languages. Prior retic Hb, ABI, HbA1c, Teach-Back, liquid biopsy, and Syrebo/GeneMind verified public; clinical AI oversight terms returned zero (release retained, no reuse).",
+    "github_releases_reviewed": 11,
+    "github_registry_reviewed": 4,
+    "conclusion": "No matching subject or angle found; distinct educational angle; lexical and editorial checks supplement each other, not transcript-complete semantic proof."
+  }
+}

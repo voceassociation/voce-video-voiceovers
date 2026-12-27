@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-27",
+  "series": "mcp",
+  "topic": "MCP progress notifications",
+  "angle": "Optional request-scoped progress tokens and increasing updates for long tools; an update is neither evidence of success nor the final response. General protocol, not a claim of VOCE server support.",
+  "title": "VOCE MCP | How Progress Notifications Keep Tool Calls Transparent",
+  "resource_link": "https://voce.life/mcp-connect",
+  "sources": [
+    "https://ts.sdk.modelcontextprotocol.io/v2/servers/logging-progress-cancellation",
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+  ],
+  "scenes": [
+    {
+      "heading": "Long requests need context",
+      "caption": "Progress is optional, not another result",
+      "visual": "network",
+      "labels": [
+        "CLIENT",
+        "TOOL"
+      ],
+      "narration": "When an MCP tool request takes time, a client can ask for progress notifications by attaching a progress token to that request."
+    },
+    {
+      "heading": "Follow the same request",
+      "caption": "Updates increase; total work may be unknown",
+      "visual": "signal",
+      "labels": [
+        "TOKEN",
+        "PROGRESS",
+        "MESSAGE"
+      ],
+      "narration": "A supporting server can return increasing progress updates related to the same token. The total amount of work and a human readable message are optional."
+    },
+    {
+      "heading": "Verification still matters",
+      "caption": "A progress update does not establish success",
+      "visual": "flow",
+      "labels": [
+        "UPDATE",
+        "RESULT",
+        "VERIFY"
+      ],
+      "narration": "Progress does not prove correctness. The client must still evaluate the final result. Explore MCP research tools at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "A Model Context Protocol client can request progress updates using a progress token. A supporting server may send intermediate updates associated with that request; progress must increase, while total work and a message are optional. An update is not the final result and does not prove correctness. This illustrates the protocol, not a claim about any particular server's capabilities.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://ts.sdk.modelcontextprotocol.io/v2/servers/logging-progress-cancellation\nhttps://modelcontextprotocol.io/specification/2026-07-28/changelog\nExplore VOCE: https://voce.life/mcp-connect\nNo one left unheard.\n#MCP #ModelContextProtocol #AgentInteroperability #AITools #VOCE",
+  "match_terms": [
+    "progress notification",
+    "progress notifications",
+    "progress token",
+    "progres notification",
+    "notification de progression",
+    "notifications de progression",
+    "notification progres",
+    "notifica progresso",
+    "mcp progress"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52095926890,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52095926890",
+      "uploads_reviewed": 1852,
+      "visibility_counts": {
+        "public": 1852
+      },
+      "public_uploads_today": 3,
+      "lexical_matches": 0,
+      "request_commit": "746135a19f5f6ba2a617dd4a5dd7ad09cbed6e54",
+      "candidate": "mcp-progress",
+      "terms_screened": [
+        "progress notification",
+        "progress notifications",
+        "progress token",
+        "progres notification",
+        "notification de progression",
+        "notifications de progression",
+        "notification progres",
+        "notifica progresso",
+        "mcp progress"
+      ]
+    },
+    "studio": "27 Dec: Voce Association long-form list contained exactly two unrelated public videos (GeneMind and Syrebo); latest Shorts included three unrelated French subjects today, and applying combined private/unlisted/has schedule/draft filters returned no matching videos. Authenticated complete available API catalogue titles/descriptions scanned in multiple languages. Prior retic Hb, ABI, HbA1c, Teach-Back, liquid biopsy, and Syrebo/GeneMind verified public; clinical AI oversight terms returned zero (release retained, no reuse).",
+    "github_releases_reviewed": 11,
+    "github_registry_reviewed": 4,
+    "conclusion": "No matching subject or angle found; distinct educational angle; lexical and editorial checks supplement each other, not transcript-complete semantic proof."
+  }
+}
