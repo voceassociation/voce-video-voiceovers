@@ -70,7 +70,7 @@
     }
   },
   "publication": {
-    "status": "SUBMISSION_STARTED",
+    "status": "PROCESSING",
     "method": "YouTube Data API v3",
     "youtube_url": null,
     "blocker": "Submission may have occurred; do not retry until channel reconciliation",
@@ -141,6 +141,11 @@
       "started_at": "2026-12-27T13:16:42.284358+00:00",
       "run_id": "52114079969",
       "asset_sha256": "b99f62c0cffb24f9109a617d156c7a556f98475f98347431470aea20d24374b1"
+    },
+    "api_video_id": "h92-v69oZUc",
+    "api_verification": {
+      "checked_at": "2026-12-27T13:16:45.024135+00:00",
+      "id": "h92-v69oZUc"
     }
   },
   "cost_additional_eur": 0
