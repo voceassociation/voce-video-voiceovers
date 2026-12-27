@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-27",
+  "status": "PREFLIGHT_PASS_PUBLICATION_HOLD",
+  "youtube_channel": "UCBHc3V7TD9afe2uYwehgHNw",
+  "oauth": {
+    "run_id": 51958795015,
+    "status": "PASS_READ_ONLY",
+    "mode": "TESTING",
+    "renew_before_utc": "2026-12-30T00:00:00Z"
+  },
+  "catalogue": {
+    "run_id": 52095926890,
+    "uploads_reviewed": 1852,
+    "visibility_counts": {
+      "public": 1852
+    },
+    "studio_non_public": "no matching videos"
+  },
+  "creation": {
+    "run_id": 52096328362,
+    "commit": "88dcf6989eaf4c73eef97e53aff218d0356796d9",
+    "status": "SUCCESS"
+  },
+  "episodes": [
+    {
+      "series": "health",
+      "topic": "Cystatin C and kidney filtration estimates",
+      "registry": "registry/2026-12-27-health-cystatin-c.json",
+      "registry_sha256": "21a9b8041afa8ef6b57bcdd85cb2e066dab077719001c00482a756a45fd5a3b7",
+      "asset_sha256": "6586940f5d151a8265e5cb1c60ce2c1b3b640faa299f6b4b9417a924c7745c1a",
+      "release": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-27-health-cystatin-c",
+      "preflight": {
+        "status": "PASS",
+        "run_id": 52096970222,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52096970222",
+        "uploads_reviewed": 1852,
+        "exact_matches": 0,
+        "semantic_term_matches": 0,
+        "write_performed": false
+      },
+      "youtube": {
+        "status": "PENDING",
+        "id": null,
+        "url": null
+      }
+    },
+    {
+      "series": "quantum-sdk",
+      "topic": "Quantum circuit transpilation",
+      "registry": "registry/2026-12-27-quantum-sdk-transpilation.json",
+      "registry_sha256": "103f548b7b1c9e94876284ae668af0beeee9461e048db96421759a7592c3dab2",
+      "asset_sha256": "b99f62c0cffb24f9109a617d156c7a556f98475f98347431470aea20d24374b1",
+      "release": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-27-quantum-sdk-transpilation",
+      "preflight": {
+        "status": "PASS",
+        "run_id": 52097102944,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52097102944",
+        "uploads_reviewed": 1852,
+        "exact_matches": 0,
+        "semantic_term_matches": 0,
+        "write_performed": false
+      },
+      "youtube": {
+        "status": "PENDING",
+        "id": null,
+        "url": null
+      }
+    },
+    {
+      "series": "mcp",
+      "topic": "MCP progress notifications",
+      "registry": "registry/2026-12-27-mcp-progress.json",
+      "registry_sha256": "296d0f3609eefa96f1b3453e59ec93d9ded7ca7713f92d903f628071176b79a7",
+      "asset_sha256": "59c8409aa77796d13f9f3eeaeac7992803cf62a33c73433edfb1a3f44bfeac44",
+      "release": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-27-mcp-progress",
+      "preflight": {
+        "status": "PASS",
+        "run_id": 52097241313,
+        "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52097241313",
+        "uploads_reviewed": 1852,
+        "exact_matches": 0,
+        "semantic_term_matches": 0,
+        "write_performed": false
+      },
+      "youtube": {
+        "status": "PENDING",
+        "id": null,
+        "url": null
+      }
+    }
+  ],
+  "quota": {
+    "status": "UNVERIFIED_HOLD",
+    "project": "voce-youtube-publishing",
+    "console_url": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas?project=voce-youtube-publishing",
+    "error": "HTTP 403, Unable to access this site (verified twice). Actual remaining upload bucket could not be measured.",
+    "action": "Read Google Cloud current quota/usage; never ask for secrets or bypass. No publish request until verification."
+  },
+  "cost_additional_eur": 0,
+  "notes": "No upload was attempted during this cycle. Do not rewrite the preflight-bound registry bytes; use the same SHA256 if still current and all gates pass. Never backfill exceeding one slot per series per UTC day."
+}
