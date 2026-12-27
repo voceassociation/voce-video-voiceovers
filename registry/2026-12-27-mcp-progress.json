@@ -70,10 +70,10 @@
     }
   },
   "publication": {
-    "status": "PROCESSING",
+    "status": "PUBLISHED",
     "method": "YouTube Data API v3",
-    "youtube_url": null,
-    "blocker": "Submission may have occurred; do not retry until channel reconciliation",
+    "youtube_url": "https://www.youtube.com/shorts/ywNtp9Kp_A4",
+    "blocker": null,
     "youtube_api": {
       "approved": true,
       "non_overlap_reviewed": true,
@@ -144,9 +144,14 @@
     },
     "api_video_id": "ywNtp9Kp_A4",
     "api_verification": {
-      "checked_at": "2026-12-27T13:18:31.085164+00:00",
-      "id": "ywNtp9Kp_A4"
-    }
+      "checked_at": "2026-12-27T13:19:02.538868+00:00",
+      "id": "ywNtp9Kp_A4",
+      "privacy": "public",
+      "upload_status": "processed",
+      "processing": "succeeded"
+    },
+    "published_verified_at": "2026-12-27T13:19:02.538893+00:00",
+    "publication_day_utc": "2026-12-27"
   },
   "cost_additional_eur": 0
 }
