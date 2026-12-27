@@ -1,0 +1,34 @@
+{
+  "date_utc": "2026-12-27",
+  "status": "QUOTA_VERIFIED_FOR_THREE_UPLOADS",
+  "supersedes": "publication-evidence/2026-12-27.json only as to quota HOLD; registry bytes unchanged",
+  "project": "voce-youtube-publishing",
+  "youtube_channel": "UCBHc3V7TD9afe2uYwehgHNw",
+  "console_url": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas?project=voce-youtube-publishing",
+  "source": "Authenticated read-only Google Cloud console on VOCE Association, TinyFish browser run",
+  "source_run": "https://agent.tinyfish.ai/runs/6ece43ac-0bcc-4d83-a92d-50fef269c486",
+  "quotas": {
+    "Video Uploads per day": {
+      "limit": 100,
+      "used": 0,
+      "remaining": 100
+    },
+    "Video Uploads per minute": {
+      "limit": 100,
+      "used": 0,
+      "remaining": 100
+    },
+    "Queries per day": {
+      "limit": 10000,
+      "used": 308,
+      "remaining": 9692
+    }
+  },
+  "reset_timezone": "not displayed by console",
+  "verified_api": "youtube.googleapis.com enabled",
+  "billing_permissions_oauth_unchanged": true,
+  "credit_used_usd": 0.096,
+  "topup_usd": 0,
+  "owner_approval": "Recorded 27 December 2026 for publication within established scope; owner confirmed saved Google session",
+  "notes": "Measured limits and usage, not estimated default quota. No uploads performed by quota check. Use existing exact preflight digests; each submission must authenticate and recheck catalogue, preserve durable locks and verify processed public status. Do not reupload or override quota errors."
+}
