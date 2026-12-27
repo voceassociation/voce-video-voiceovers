@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-27",
+  "series": "mcp",
+  "topic": "MCP progress notifications",
+  "angle": "Optional request-scoped progress tokens and increasing updates for long tools; an update is neither evidence of success nor the final response. General protocol, not a claim of VOCE server support.",
+  "language": "en",
+  "script": "When an MCP tool request takes time, a client can ask for progress notifications by attaching a progress token to that request. A supporting server can return increasing progress updates related to the same token. The total amount of work and a human readable message are optional. Progress does not prove correctness. The client must still evaluate the final result. Explore MCP research tools at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://ts.sdk.modelcontextprotocol.io/v2/servers/logging-progress-cancellation",
+    "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+  ],
+  "resource_link": "https://voce.life/mcp-connect",
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52095926890,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52095926890",
+      "uploads_reviewed": 1852,
+      "visibility_counts": {
+        "public": 1852
+      },
+      "public_uploads_today": 3,
+      "lexical_matches": 0,
+      "request_commit": "746135a19f5f6ba2a617dd4a5dd7ad09cbed6e54",
+      "candidate": "mcp-progress",
+      "terms_screened": [
+        "progress notification",
+        "progress notifications",
+        "progress token",
+        "progres notification",
+        "notification de progression",
+        "notifications de progression",
+        "notification progres",
+        "notifica progresso",
+        "mcp progress"
+      ]
+    },
+    "studio": "27 Dec: Voce Association long-form list contained exactly two unrelated public videos (GeneMind and Syrebo); latest Shorts included three unrelated French subjects today, and applying combined private/unlisted/has schedule/draft filters returned no matching videos. Authenticated complete available API catalogue titles/descriptions scanned in multiple languages. Prior retic Hb, ABI, HbA1c, Teach-Back, liquid biopsy, and Syrebo/GeneMind verified public; clinical AI oversight terms returned zero (release retained, no reuse).",
+    "github_releases_reviewed": 11,
+    "github_registry_reviewed": 4,
+    "conclusion": "No matching subject or angle found; distinct educational angle; lexical and editorial checks supplement each other, not transcript-complete semantic proof."
+  },
+  "asset": {
+    "status": "RENDERED_VALIDATED",
+    "engine": "CPU Python/Pillow/NumPy / Kokoro af_heart 0.85 / FFmpeg",
+    "release_tag": "daily-2026-12-27-mcp-progress",
+    "filename": "VOCE_mcp_progress_VVIC.mp4",
+    "manifest_path": "render-requests/2026-12-27-mcp-progress.json",
+    "manifest_sha256": "9043e132144f2798109f4c3f3cceb375edccdda6790340846b4a1deb21e5f08c",
+    "workflow": ".github/workflows/voce-daily-creation.yml",
+    "commit": "88dcf6989eaf4c73eef97e53aff218d0356796d9",
+    "actions_run": 52096328362,
+    "actions_status": "success",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52096328362",
+    "release_url": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-27-mcp-progress",
+    "sha256": "59c8409aa77796d13f9f3eeaeac7992803cf62a33c73433edfb1a3f44bfeac44",
+    "qa": {
+      "duration_sec": 34.179333,
+      "resolution": "720x1280",
+      "codecs": "H.264/AAC",
+      "mean_audio_db": -25.7,
+      "peak_audio_db": -5.5,
+      "resource_link_http": 200,
+      "decode": "PASS",
+      "audio_listening": "Audio present and measurable; Kokoro af_heart .85 generation verified, no subjective listening supported by current model",
+      "visual_review": "All three rendered JPEG previews inspected: Cormorant Garamond VOCE wordmark, Inter text, four uppercase letters, green/ivory, safe margins, no clipping; conceptual animation.",
+      "release_digest_verified": true,
+      "manifest_sha256_verified": true,
+      "artifact_id": 17971027389
+    }
+  },
+  "publication": {
+    "status": "PENDING",
+    "method": "YouTube Data API v3",
+    "youtube_url": null,
+    "blocker": "Google Cloud quota page for the dedicated project returned HTTP 403 on 27 Dec. Current exact remaining project quota unavailable; preflight read-only only; no upload until quota verification.",
+    "youtube_api": {
+      "approved": true,
+      "non_overlap_reviewed": true,
+      "public_upload_eligible": true,
+      "title": "VOCE MCP | How Progress Notifications Keep Tool Calls Transparent",
+      "description": "A Model Context Protocol client can request progress updates using a progress token. A supporting server may send intermediate updates associated with that request; progress must increase, while total work and a message are optional. An update is not the final result and does not prove correctness. This illustrates the protocol, not a claim about any particular server's capabilities.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://ts.sdk.modelcontextprotocol.io/v2/servers/logging-progress-cancellation\nhttps://modelcontextprotocol.io/specification/2026-07-28/changelog\nExplore VOCE: https://voce.life/mcp-connect\nNo one left unheard.\n#MCP #ModelContextProtocol #AgentInteroperability #AITools #VOCE",
+      "match_terms": [
+        "progress notification",
+        "progress notifications",
+        "progress token",
+        "progres notification",
+        "notification de progression",
+        "notifications de progression",
+        "notification progres",
+        "notifica progresso",
+        "mcp progress"
+      ],
+      "made_for_kids": false,
+      "contains_synthetic_media": false,
+      "cloud_project_id": "voce-youtube-publishing",
+      "cloud_api_enabled": true,
+      "public_upload_policy_evidence": {
+        "policy": "YouTube API revision of 2026-11-02 ended automatic private-only restriction for unverified API projects. Actual public status is not guaranteed and must be checked after upload.",
+        "url": "https://developers.google.com/youtube/data/revision_history#november-2-2026",
+        "project_verified": "https://agent.tinyfish.ai/runs/742515f5-6fa0-4b78-92e7-76da2dfeb382",
+        "api_overview": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/overview?project=voce-youtube-publishing",
+        "billing_linked": false,
+        "checked_at": "2026-12-24",
+        "prior_actual_public_video": "21BAz9ZmqRk",
+        "prior_run": 51687594736,
+        "authenticated_today_read_only": 52095926890,
+        "policy_checked_at": "2026-12-27",
+        "prior_actual_public_videos": [
+          "21BAz9ZmqRk",
+          "SIs1HbOBa_o"
+        ]
+      },
+      "oauth_consent": {
+        "status": "TESTING",
+        "audience": "External",
+        "github_secrets_verified": true,
+        "scopes": [
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.upload"
+        ],
+        "maintenance_deadline": "2026-12-30T00:00:00Z"
+      },
+      "editorial_review": {
+        "status": "PASS",
+        "primary_sources_reviewed": [
+          "https://ts.sdk.modelcontextprotocol.io/v2/servers/logging-progress-cancellation",
+          "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+        ],
+        "ai_narration_disclosed": true,
+        "scope": "Educational illustrative diagrams, no patient-specific or unverified VOCE performance claims."
+      },
+      "quota_status": {
+        "status": "UNVERIFIED_HOLD",
+        "checked_at": "2026-12-27",
+        "console": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas?project=voce-youtube-publishing",
+        "error": "HTTP 403 Unable to access this site. Official default is not actual remaining usage; no new uploads authorized until confirmed."
+      }
+    }
+  },
+  "cost_additional_eur": 0
+}

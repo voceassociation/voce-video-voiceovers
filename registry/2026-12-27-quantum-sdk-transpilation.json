@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-27",
+  "series": "quantum-sdk",
+  "topic": "Quantum circuit transpilation",
+  "angle": "Compiling the same abstract quantum circuit for a particular hardware target and reporting depth and gate counts, without claiming performance or VOCE hardware execution.",
+  "language": "en",
+  "script": "A quantum circuit may describe interactions that a physical quantum processor cannot perform directly. Each device supports particular gates and connections between its qubits. Transpilation maps logical qubits to hardware, adds routing when necessary and rewrites operations into supported gates. Extra gates can change circuit depth. Report the target, depth and gate count before comparing results. Explore quantum computing research and SDK resources at [VOCE](/ˈvotʃe/) dot life. No one left unheard.",
+  "sources": [
+    "https://quantum.cloud.ibm.com/docs/en/qiskit/transpile",
+    "https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages"
+  ],
+  "resource_link": "https://voce.life/quantum",
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52095926890,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52095926890",
+      "uploads_reviewed": 1852,
+      "visibility_counts": {
+        "public": 1852
+      },
+      "public_uploads_today": 3,
+      "lexical_matches": 0,
+      "request_commit": "746135a19f5f6ba2a617dd4a5dd7ad09cbed6e54",
+      "candidate": "quantum-sdk-transpilation",
+      "terms_screened": [
+        "transpilation",
+        "transpile",
+        "transpiler",
+        "transpilazione",
+        "circuit mapping",
+        "quantum circuit layout",
+        "compilation quantique",
+        "quantum compiler",
+        "quantum compilation"
+      ]
+    },
+    "studio": "27 Dec: Voce Association long-form list contained exactly two unrelated public videos (GeneMind and Syrebo); latest Shorts included three unrelated French subjects today, and applying combined private/unlisted/has schedule/draft filters returned no matching videos. Authenticated complete available API catalogue titles/descriptions scanned in multiple languages. Prior retic Hb, ABI, HbA1c, Teach-Back, liquid biopsy, and Syrebo/GeneMind verified public; clinical AI oversight terms returned zero (release retained, no reuse).",
+    "github_releases_reviewed": 11,
+    "github_registry_reviewed": 4,
+    "conclusion": "No matching subject or angle found; distinct educational angle; lexical and editorial checks supplement each other, not transcript-complete semantic proof."
+  },
+  "asset": {
+    "status": "RENDERED_VALIDATED",
+    "engine": "CPU Python/Pillow/NumPy / Kokoro af_heart 0.85 / FFmpeg",
+    "release_tag": "daily-2026-12-27-quantum-sdk-transpilation",
+    "filename": "VOCE_quantum_sdk_transpilation_VVIC.mp4",
+    "manifest_path": "render-requests/2026-12-27-quantum-sdk-transpilation.json",
+    "manifest_sha256": "7e328b48024169ad4f2ead779e6fd939f2f018a826b3845b15d9a52636b475b4",
+    "workflow": ".github/workflows/voce-daily-creation.yml",
+    "commit": "88dcf6989eaf4c73eef97e53aff218d0356796d9",
+    "actions_run": 52096328362,
+    "actions_status": "success",
+    "actions_url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52096328362",
+    "release_url": "https://github.com/voceassociation/voce-video-voiceovers/releases/tag/daily-2026-12-27-quantum-sdk-transpilation",
+    "sha256": "b99f62c0cffb24f9109a617d156c7a556f98475f98347431470aea20d24374b1",
+    "qa": {
+      "duration_sec": 38.304333,
+      "resolution": "720x1280",
+      "codecs": "H.264/AAC",
+      "mean_audio_db": -25.7,
+      "peak_audio_db": -3.1,
+      "resource_link_http": 200,
+      "decode": "PASS",
+      "audio_listening": "Audio present and measurable; Kokoro af_heart .85 generation verified, no subjective listening supported by current model",
+      "visual_review": "All three rendered JPEG previews inspected: Cormorant Garamond VOCE wordmark, Inter text, four uppercase letters, green/ivory, safe margins, no clipping; conceptual animation.",
+      "release_digest_verified": true,
+      "manifest_sha256_verified": true,
+      "artifact_id": 17970489799
+    }
+  },
+  "publication": {
+    "status": "PENDING",
+    "method": "YouTube Data API v3",
+    "youtube_url": null,
+    "blocker": "Google Cloud quota page for the dedicated project returned HTTP 403 on 27 Dec. Current exact remaining project quota unavailable; preflight read-only only; no upload until quota verification.",
+    "youtube_api": {
+      "approved": true,
+      "non_overlap_reviewed": true,
+      "public_upload_eligible": true,
+      "title": "VOCE Quantum SDK | Why a Circuit Must Fit Its Quantum Hardware",
+      "description": "A quantum circuit is an abstract description. Transpilation adapts it to a target backend, including available gates and physical qubit connectivity. Additional operations may be needed. For comparable experiments, document target, circuit depth and gate count. Compilation alone does not demonstrate quantum advantage or physical QPU execution.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://quantum.cloud.ibm.com/docs/en/qiskit/transpile\nhttps://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages\nExplore VOCE: https://voce.life/quantum\nNo one left unheard.\n#QuantumComputing #Qiskit #Transpilation #QuantumSDK #VOCE",
+      "match_terms": [
+        "transpilation",
+        "transpile",
+        "transpiler",
+        "transpilazione",
+        "circuit mapping",
+        "quantum circuit layout",
+        "compilation quantique",
+        "quantum compiler",
+        "quantum compilation"
+      ],
+      "made_for_kids": false,
+      "contains_synthetic_media": false,
+      "cloud_project_id": "voce-youtube-publishing",
+      "cloud_api_enabled": true,
+      "public_upload_policy_evidence": {
+        "policy": "YouTube API revision of 2026-11-02 ended automatic private-only restriction for unverified API projects. Actual public status is not guaranteed and must be checked after upload.",
+        "url": "https://developers.google.com/youtube/data/revision_history#november-2-2026",
+        "project_verified": "https://agent.tinyfish.ai/runs/742515f5-6fa0-4b78-92e7-76da2dfeb382",
+        "api_overview": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/overview?project=voce-youtube-publishing",
+        "billing_linked": false,
+        "checked_at": "2026-12-24",
+        "prior_actual_public_video": "21BAz9ZmqRk",
+        "prior_run": 51687594736,
+        "authenticated_today_read_only": 52095926890,
+        "policy_checked_at": "2026-12-27",
+        "prior_actual_public_videos": [
+          "21BAz9ZmqRk",
+          "SIs1HbOBa_o"
+        ]
+      },
+      "oauth_consent": {
+        "status": "TESTING",
+        "audience": "External",
+        "github_secrets_verified": true,
+        "scopes": [
+          "https://www.googleapis.com/auth/youtube.readonly",
+          "https://www.googleapis.com/auth/youtube.upload"
+        ],
+        "maintenance_deadline": "2026-12-30T00:00:00Z"
+      },
+      "editorial_review": {
+        "status": "PASS",
+        "primary_sources_reviewed": [
+          "https://quantum.cloud.ibm.com/docs/en/qiskit/transpile",
+          "https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages"
+        ],
+        "ai_narration_disclosed": true,
+        "scope": "Educational illustrative diagrams, no patient-specific or unverified VOCE performance claims."
+      },
+      "quota_status": {
+        "status": "UNVERIFIED_HOLD",
+        "checked_at": "2026-12-27",
+        "console": "https://console.cloud.google.com/apis/api/youtube.googleapis.com/quotas?project=voce-youtube-publishing",
+        "error": "HTTP 403 Unable to access this site. Official default is not actual remaining usage; no new uploads authorized until confirmed."
+      }
+    }
+  },
+  "cost_additional_eur": 0
+}
