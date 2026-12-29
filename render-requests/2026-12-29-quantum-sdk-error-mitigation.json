@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-29",
+  "series": "quantum-sdk",
+  "topic": "Quantum error mitigation and zero-noise extrapolation",
+  "angle": "Estimating an ideal observable by sampling different noise levels, not correcting quantum states or claiming hardware performance.",
+  "title": "Quantum Error Mitigation: What Zero-Noise Extrapolation Estimates | VOCE",
+  "resource_link": "https://voce.life/quantum",
+  "sources": [
+    "https://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques",
+    "https://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation"
+  ],
+  "scenes": [
+    {
+      "heading": "Noise changes results",
+      "caption": "Quantum outcomes are affected by noise",
+      "visual": "circuit",
+      "labels": [
+        "CIRCUIT",
+        "NOISE"
+      ],
+      "narration": "Noise affects the results of quantum circuits. Error mitigation seeks better estimates of ideal results, rather than repairing quantum states during execution."
+    },
+    {
+      "heading": "Estimate the ideal result",
+      "caption": "Extrapolation uses multiple noise levels",
+      "visual": "comparison",
+      "labels": [
+        "LOW NOISE",
+        "HIGH NOISE",
+        "ESTIMATE"
+      ],
+      "narration": "Zero noise extrapolation measures a quantity at different controlled noise levels and estimates its value without noise. The method relies on assumptions and additional sampling."
+    },
+    {
+      "heading": "Evidence matters",
+      "caption": "Mitigation is not proof of quantum advantage",
+      "visual": "measurement",
+      "labels": [
+        "MODEL",
+        "UNCERTAINTY"
+      ],
+      "narration": "Report uncertainty and sampling overhead. Explore quantum computing research and SDK resources at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "Quantum error mitigation aims to improve estimates of ideal computation results. Zero-noise extrapolation uses measurements at several controlled noise levels to estimate a noise-free observable. The estimate depends on the model and sampling overhead; it is not quantum error correction or evidence of quantum advantage.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://quantum.cloud.ibm.com/docs/en/guides/error-mitigation-and-suppression-techniques\nhttps://quantum.cloud.ibm.com/learning/en/courses/tools-for-quantum-advantage/error-mitigation\nExplore VOCE: https://voce.life/quantum\nNo one left unheard.\n#QuantumComputing #ErrorMitigation #QuantumSDK #VOCE",
+  "match_terms": [
+    "error mitigation",
+    "error correction",
+    "attenuation erreur quantique",
+    "attenuation des erreurs quantiques",
+    "correction erreur quantique",
+    "correction des erreurs quantiques",
+    "mitigazione errori quantistici",
+    "quantum error",
+    "quantum noise",
+    "bruit quantique"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52585499794,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52585499794",
+      "uploads_reviewed": 1872,
+      "visibility_counts": {
+        "public": 1872
+      },
+      "public_uploads_today": 6,
+      "lexical_matches": 0,
+      "request_commit": "a69d2dbce1519bcfeaefbe145ca0498366b1bdf8",
+      "candidate": "quantum-sdk-error-mitigation",
+      "terms_screened": [
+        "error mitigation",
+        "error correction",
+        "attenuation erreur quantique",
+        "attenuation des erreurs quantiques",
+        "correction erreur quantique",
+        "correction des erreurs quantiques",
+        "mitigazione errori quantistici",
+        "quantum error",
+        "quantum noise",
+        "bruit quantique"
+      ]
+    },
+    "studio": "29 Dec Studio authenticated Videos tab: two older unrelated videos. Shorts tab six public today, each 9 seconds and unrelated French editorial topics; no three-series episode today. API accessible list entirely public; no assertion of exhaustive semantic transcript review or unseen drafts.",
+    "github_releases_reviewed": 14,
+    "github_registry_reviewed": 7,
+    "conclusion": "No lexical match in authenticated catalogue; angle distinct from latest Studio entries and checked registry/release topics. No transcript-complete semantic proof."
+  }
+}

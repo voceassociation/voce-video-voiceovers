@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-29",
+  "series": "mcp",
+  "topic": "MCP request cancellation and timeouts",
+  "angle": "Transport-specific cancellation and why a cancellation request is not a guarantee that a side effect has been reversed.",
+  "title": "MCP Request Cancellation: What Happens When a Tool Times Out? | VOCE",
+  "resource_link": "https://voce.life/mcp-connect",
+  "sources": [
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation"
+  ],
+  "scenes": [
+    {
+      "heading": "A request takes too long",
+      "caption": "Timeouts help prevent hung requests",
+      "visual": "network",
+      "labels": [
+        "CLIENT",
+        "SERVER"
+      ],
+      "narration": "When an MCP request takes too long, a client can stop waiting using the cancellation mechanism defined for its transport."
+    },
+    {
+      "heading": "Cancellation varies by transport",
+      "caption": "Stream closure or request identifier",
+      "visual": "flow",
+      "labels": [
+        "HTTP STREAM",
+        "STDIO"
+      ],
+      "narration": "Streamable HTTP closes the response stream, while standard input and output use a cancellation notification identifying the request. A server may already have completed the work."
+    },
+    {
+      "heading": "Reconcile the outcome",
+      "caption": "Cancellation does not guarantee rollback",
+      "visual": "shield",
+      "labels": [
+        "CANCEL",
+        "VERIFY"
+      ],
+      "narration": "Cancellation is not a guarantee that external actions were reversed. Explore agent interoperability and MCP research at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "Model Context Protocol (MCP) defines transport-specific request cancellation. A Streamable HTTP client can close the response stream; stdio uses a cancellation notification referencing the request ID. Cancellation can race with completion; it is not a guarantee that external effects have been reversed. General protocol explanation, not a claim about a specific server.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/cancellation\nExplore VOCE: https://voce.life/mcp-connect\nNo one left unheard.\n#ModelContextProtocol #MCP #AgentInteroperability #VOCE",
+  "match_terms": [
+    "request cancellation",
+    "cancel notification",
+    "cancellation notification",
+    "cancellation notifications",
+    "mcp cancellation",
+    "annulation requete",
+    "annulation de requete",
+    "annuler une requete",
+    "annullamento richiesta"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52585499794,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52585499794",
+      "uploads_reviewed": 1872,
+      "visibility_counts": {
+        "public": 1872
+      },
+      "public_uploads_today": 6,
+      "lexical_matches": 0,
+      "request_commit": "a69d2dbce1519bcfeaefbe145ca0498366b1bdf8",
+      "candidate": "mcp-cancellation",
+      "terms_screened": [
+        "request cancellation",
+        "cancel notification",
+        "cancellation notification",
+        "cancellation notifications",
+        "mcp cancellation",
+        "annulation requete",
+        "annulation de requete",
+        "annuler une requete",
+        "annullamento richiesta"
+      ]
+    },
+    "studio": "29 Dec Studio authenticated Videos tab: two older unrelated videos. Shorts tab six public today, each 9 seconds and unrelated French editorial topics; no three-series episode today. API accessible list entirely public; no assertion of exhaustive semantic transcript review or unseen drafts.",
+    "github_releases_reviewed": 14,
+    "github_registry_reviewed": 7,
+    "conclusion": "No lexical match in authenticated catalogue; angle distinct from latest Studio entries and checked registry/release topics. No transcript-complete semantic proof."
+  }
+}

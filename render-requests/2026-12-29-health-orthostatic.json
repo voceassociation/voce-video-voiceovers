@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-29",
+  "series": "health",
+  "topic": "Orthostatic hypotension and standing blood pressure",
+  "angle": "Why blood pressure can drop after standing and why clinicians assess posture and symptoms together.",
+  "title": "Orthostatic Hypotension: Why Standing Can Lower Blood Pressure | VOCE",
+  "resource_link": "https://voce.life/health-agent",
+  "sources": [
+    "https://professional.heart.org/en/science-news/orthostatic-hypotension-in-adults-with-hypertension/top-things-to-know"
+  ],
+  "scenes": [
+    {
+      "heading": "Why standing matters",
+      "caption": "Gravity redistributes blood after standing",
+      "visual": "flow",
+      "labels": [
+        "LYING",
+        "STANDING"
+      ],
+      "narration": "When a person stands, gravity redistributes blood toward the lower body. Normally, cardiovascular reflexes help maintain blood pressure."
+    },
+    {
+      "heading": "When pressure falls",
+      "caption": "Position and timing matter",
+      "visual": "measurement",
+      "labels": [
+        "PRESSURE",
+        "POSITION",
+        "TIME"
+      ],
+      "narration": "When these adjustments are insufficient, blood pressure can fall. This is called orthostatic hypotension when a sustained decrease meets clinical criteria. Some people notice dizziness or feel unsteady."
+    },
+    {
+      "heading": "Assess the context",
+      "caption": "Symptoms and medicines also matter",
+      "visual": "comparison",
+      "labels": [
+        "SYMPTOMS",
+        "CONTEXT"
+      ],
+      "narration": "Clinicians consider symptoms, medications and measurement timing before interpreting results. Explore preventive health research at [VOCE](/ˈvotʃe/) dot life. No one left unheard."
+    }
+  ],
+  "language": "en",
+  "editorial_approved": true,
+  "non_overlap_reviewed": true,
+  "description": "Orthostatic hypotension is a sustained decrease in blood pressure after standing. Gravity redistributes blood, and the body's compensatory mechanisms sometimes do not maintain pressure. Clinical assessment considers the size and timing of the drop, symptoms, medications and other factors. Educational content, not personal medical advice.\nIllustrative diagrams, synthetic narration. Sources:\nhttps://professional.heart.org/en/science-news/orthostatic-hypotension-in-adults-with-hypertension/top-things-to-know\nExplore VOCE: https://voce.life/health-agent\nNo one left unheard.\n#OrthostaticHypotension #BloodPressure #PreventiveMedicine #VOCE",
+  "match_terms": [
+    "orthostatic",
+    "orthostatique",
+    "orthostatisch",
+    "ortostatica",
+    "ortostatismo",
+    "postural hypotension",
+    "standing blood pressure",
+    "tension debout",
+    "hypotension posturale",
+    "pressione in piedi",
+    "hypotension orthostatique"
+  ],
+  "made_for_kids": false,
+  "contains_synthetic_media": false,
+  "history": {
+    "catalogue_audit": {
+      "status": "PASS",
+      "run_id": 52585499794,
+      "url": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/52585499794",
+      "uploads_reviewed": 1872,
+      "visibility_counts": {
+        "public": 1872
+      },
+      "public_uploads_today": 6,
+      "lexical_matches": 0,
+      "request_commit": "a69d2dbce1519bcfeaefbe145ca0498366b1bdf8",
+      "candidate": "health-orthostatic",
+      "terms_screened": [
+        "orthostatic",
+        "orthostatique",
+        "orthostatisch",
+        "ortostatica",
+        "ortostatismo",
+        "postural hypotension",
+        "standing blood pressure",
+        "tension debout",
+        "hypotension posturale",
+        "pressione in piedi",
+        "hypotension orthostatique"
+      ]
+    },
+    "studio": "29 Dec Studio authenticated Videos tab: two older unrelated videos. Shorts tab six public today, each 9 seconds and unrelated French editorial topics; no three-series episode today. API accessible list entirely public; no assertion of exhaustive semantic transcript review or unseen drafts.",
+    "github_releases_reviewed": 14,
+    "github_registry_reviewed": 7,
+    "conclusion": "No lexical match in authenticated catalogue; angle distinct from latest Studio entries and checked registry/release topics. No transcript-complete semantic proof."
+  }
+}
