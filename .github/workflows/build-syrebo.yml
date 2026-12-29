@@ -7,4 +7,5 @@ jobs:
   retired:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Historical Syrebo workflow retired: voice asset returns HTTP 404. Use a new original production with verified local Kokoro narration and non-overlap checks.'
+      - run: |
+          echo 'Historical Syrebo workflow retired: voice asset returns HTTP 404. Use a new original production with verified local Kokoro narration and non-overlap checks.'
