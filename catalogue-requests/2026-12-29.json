@@ -1,0 +1,155 @@
+{
+  "date": "2026-12-29",
+  "candidates": {
+    "health-orthostatic": [
+      "orthostatic",
+      "orthostatique",
+      "orthostatisch",
+      "ortostatica",
+      "ortostatismo",
+      "postural hypotension",
+      "standing blood pressure",
+      "tension debout",
+      "hypotension posturale",
+      "pressione in piedi",
+      "hypotension orthostatique"
+    ],
+    "health-urine-acr": [
+      "albumin creatinine ratio",
+      "urine albumin",
+      "albuminuria",
+      "albuminurie",
+      "microalbumin",
+      "rapport albumine creatinine",
+      "albumina creatinina",
+      "uacr",
+      "albumin kreatinin"
+    ],
+    "health-feno": [
+      "fractional exhaled nitric oxide",
+      "exhaled nitric oxide",
+      "feno",
+      "monoxyde azote expire",
+      "oxyde nitrique expire",
+      "ossido nitrico espirato"
+    ],
+    "health-pwv": [
+      "pulse wave velocity",
+      "vitesse onde pouls",
+      "vitesse onde de pouls",
+      "vitesse de l onde de pouls",
+      "velocita onda polso",
+      "arterial stiffness",
+      "rigidite arterielle",
+      "rigidita arteriosa"
+    ],
+    "quantum-sdk-shots": [
+      "quantum shots",
+      "shot noise",
+      "measurement shots",
+      "quantum sampling",
+      "quantum measurement uncertainty",
+      "echantillonnage quantique",
+      "mesure quantique",
+      "bruit de mesure quantique",
+      "campionamento quantistico",
+      "misurazione quantistica"
+    ],
+    "quantum-sdk-error-mitigation": [
+      "error mitigation",
+      "error correction",
+      "attenuation erreur quantique",
+      "attenuation des erreurs quantiques",
+      "correction erreur quantique",
+      "correction des erreurs quantiques",
+      "mitigazione errori quantistici",
+      "quantum error",
+      "quantum noise",
+      "bruit quantique"
+    ],
+    "quantum-sdk-simulator": [
+      "quantum simulator",
+      "quantum simulation",
+      "simulateur quantique",
+      "simulation quantique",
+      "simulatore quantistico",
+      "simulazione quantistica",
+      "qpu physique",
+      "physical qpu"
+    ],
+    "mcp-cancellation": [
+      "request cancellation",
+      "cancel notification",
+      "cancellation notification",
+      "cancellation notifications",
+      "mcp cancellation",
+      "annulation requete",
+      "annulation de requete",
+      "annuler une requete",
+      "annullamento richiesta"
+    ],
+    "mcp-resource-subscriptions": [
+      "resource subscription",
+      "resource subscriptions",
+      "subscribe to resources",
+      "resources subscribe",
+      "resource updated",
+      "ressources abonnement",
+      "abonnement aux ressources",
+      "abonnement ressource",
+      "sottoscrizione risorse"
+    ],
+    "mcp-roots": [
+      "mcp roots",
+      "roots list",
+      "file system roots",
+      "filesystem roots",
+      "racines mcp",
+      "racines du systeme de fichiers",
+      "radici mcp"
+    ],
+    "mcp-elicitation": [
+      "elicitation",
+      "elicitation request",
+      "elicitation mcp",
+      "elicitation utilisateur",
+      "richiesta di elicitazione",
+      "mcp elicitation"
+    ],
+    "mcp-tool-discovery": [
+      "tool discovery",
+      "discover tools",
+      "tools list",
+      "tool invocation",
+      "tool calling",
+      "decouverte outils",
+      "decouverte des outils",
+      "invocation outils",
+      "appel outils",
+      "scoperta strumenti",
+      "chiamata strumenti"
+    ]
+  },
+  "reconcile_ids": [
+    "EpALeshdBZI",
+    "K9MXKK0jkbw",
+    "I0qrvt2c24s",
+    "R5TF8A1Kja8",
+    "nco5JiBPXT4",
+    "az7y8il9OGE",
+    "ogxErfhJmnQ",
+    "21BAz9ZmqRk",
+    "SIs1HbOBa_o",
+    "9tH4QMc77Ns",
+    "h92-v69oZUc",
+    "ywNtp9Kp_A4"
+  ],
+  "reconciliation_terms": [
+    "clinical ai oversight",
+    "supervision ia clinique",
+    "supervisione ia clinica",
+    "liquid biopsy",
+    "biopsie liquide",
+    "biopsia liquida"
+  ]
+}
