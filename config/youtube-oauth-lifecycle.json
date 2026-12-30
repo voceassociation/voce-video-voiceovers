@@ -1,10 +1,13 @@
 {
-  "mode": "TESTING",
+  "mode": "PRODUCTION_PENDING_VALIDATION",
   "project": "voce-youtube-publishing",
   "issued_date_utc": "2026-12-24",
   "renew_before_utc": "2026-12-30T00:00:00+00:00",
   "expected_testing_limit_date_utc": "2026-12-31",
   "last_publication_id": "21BAz9ZmqRk",
   "evidence": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51687594736",
-  "note": "Conservative maintenance deadline, not a measured token expiry. Update after confirmed Production status and fresh authorized token. OAuth tokens may still be revoked; do not promise permanent validity. No credentials."
+  "note": "Production status observed, but existing token was issued in Testing on 2026-12-24. Do not publish or assert durability until fresh owner-authorized consent, applicable Google verification requirements, matching GitHub secret rotation, successful authenticated health check and quota verification. This file contains no credentials.",
+  "production_status_observed_date_utc": "2026-12-30",
+  "production_status_evidence": "Owner provided screenshot of Google Auth Platform Audience, In production, External, on 2026-12-30; Google still displays verification required.",
+  "renewal_status": "HOLD_FRESH_OWNER_AUTHORIZED_TOKEN_AND_VERIFICATION"
 }
