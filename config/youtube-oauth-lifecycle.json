@@ -6,8 +6,10 @@
   "expected_testing_limit_date_utc": "2026-12-31",
   "last_publication_id": "21BAz9ZmqRk",
   "evidence": "https://github.com/voceassociation/voce-video-voiceovers/actions/runs/51687594736",
-  "note": "Production status observed, but existing token was issued in Testing on 2026-12-24. Do not publish or assert durability until fresh owner-authorized consent, applicable Google verification requirements, matching GitHub secret rotation, successful authenticated health check and quota verification. This file contains no credentials.",
+  "note": "Production status observed; token originally issued in Testing. Fresh owner-authorized consent using existing approved client and scopes, matching GitHub secret rotation, successful authenticated health check, applicable Google API policy compliance and quota verification required. Google brand review may continue separately if eligible for limited-audience exception; do not claim Google verified. No credentials.",
   "production_status_observed_date_utc": "2026-12-30",
   "production_status_evidence": "Owner provided screenshot of Google Auth Platform Audience, In production, External, on 2026-12-30; Google still displays verification required.",
-  "renewal_status": "HOLD_FRESH_OWNER_AUTHORIZED_TOKEN_AND_VERIFICATION"
+  "renewal_status": "HOLD_FRESH_OWNER_AUTHORIZED_TOKEN_AND_QUOTA",
+  "verification_status": "EXTERNAL_PRODUCTION_LIMITED_AUDIENCE_ELIGIBILITY_RECORDED_NOT_GOOGLE_VERIFIED",
+  "limited_audience_evidence": "Owner screenshot 2026-12-30 shows 1 of 100 OAuth users; tool is solely for VOCE's own authorised channel. Google's documented limited audience exemption: https://support.google.com/cloud/answer/13464323 . Verification requirements and policy compliance remain applicable; do not circumvent any explicit denial or additional Google requirements."
 }
